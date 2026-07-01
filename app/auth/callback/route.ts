@@ -3,11 +3,18 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const code = searchParams.get("code");
+  const requestUrl = new URL(request.url);
+  const code = requestUrl.searchParams.get("code");
+  const origin = requestUrl.origin;
 
   if (code) {
     const cookieStore = cookies();
+
+    const allCookies = cookieStore.getAll();
+    console.log(
+      "All cookies at callback:",
+      allCookies.map((c) => c.name)
+    );
 
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -18,39 +25,37 @@ export async function GET(request: NextRequest) {
             return cookieStore.get(name)?.value;
           },
           set(name: string, value: string, options: CookieOptions) {
-            cookieStore.set({ name, value, ...options });
+            try {
+              cookieStore.set({ name, value, ...options });
+            } catch {}
           },
           remove(name: string, options: CookieOptions) {
-            cookieStore.set({ name, value: "", ...options });
+            try {
+              cookieStore.set({ name, value: "", ...options });
+            } catch {}
           },
         },
       }
     );
 
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
-    if (!error) {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
+    if (!error && data.user) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .single();
 
-      if (user) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", user.id)
-          .single();
-
-        if (profile?.role === "admin" || profile?.role === "super_admin") {
-          return NextResponse.redirect(new URL("/admin", request.url));
-        }
+      if (profile?.role === "admin" || profile?.role === "super_admin") {
+        return NextResponse.redirect(new URL("/admin", origin));
       }
 
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL("/dashboard", origin));
     }
 
-    console.error("OAuth exchange error:", error);
+    console.error("Exchange error:", error);
   }
 
-  return NextResponse.redirect(new URL("/auth/login?error=oauth", request.url));
+  return NextResponse.redirect(new URL("/auth/login?error=oauth", origin));
 }
