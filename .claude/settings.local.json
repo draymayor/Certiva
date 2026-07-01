@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__31484c8b-0d15-4b90-a2c5-eb9518de073c__get_project",
+      "mcp__31484c8b-0d15-4b90-a2c5-eb9518de073c__list_tables"
+    ]
+  }
+}
