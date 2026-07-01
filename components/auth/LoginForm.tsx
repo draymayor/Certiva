@@ -98,7 +98,13 @@ export function LoginForm() {
 
     if (error) {
       setLoading(false);
-      setFormError("Invalid email or password. Please try again.");
+      if (/invalid login credentials/i.test(error.message)) {
+        setFormError("Invalid email or password.");
+      } else if (/email not confirmed/i.test(error.message)) {
+        setFormError("Please check your email to confirm your account before logging in.");
+      } else {
+        setFormError("Something went wrong. Please try again.");
+      }
       return;
     }
 
