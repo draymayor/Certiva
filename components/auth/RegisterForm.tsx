@@ -66,7 +66,6 @@ export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState<React.ReactNode>(null);
-  const [toast, setToast] = useState<string | null>(null);
 
   const fieldRefs = useRef<Record<string, HTMLElement | null>>({});
 
@@ -143,16 +142,28 @@ export function RegisterForm() {
 
   const handleGoogleSignIn = async () => {
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
+
+    console.log("Starting Google OAuth...");
+    console.log("Origin:", window.location.origin);
+    console.log("Redirect to:", `${window.location.origin}/auth/callback`);
+
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
 
+    console.log("OAuth response data:", data);
+    console.log("OAuth response error:", error);
+
     if (error) {
-      setToast("Google sign-in coming soon");
-      setTimeout(() => setToast(null), 3000);
+      console.error("OAuth error details:", {
+        message: error.message,
+        status: error.status,
+        name: error.name,
+      });
+      setFormError(`Google sign-in failed: ${error.message}`);
     }
   };
 
@@ -345,12 +356,6 @@ export function RegisterForm() {
           </Link>
         </p>
       </form>
-
-      {toast && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-button bg-heading px-5 py-3 text-sm font-medium text-white shadow-strong">
-          {toast}
-        </div>
-      )}
     </div>
   );
 }
