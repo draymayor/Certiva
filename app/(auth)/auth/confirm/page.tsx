@@ -8,27 +8,61 @@ export default function AuthConfirmPage() {
     const handleAuth = async () => {
       const supabase = createClient();
 
+      // Wait briefly for Supabase to process
+      // the hash fragment from implicit flow
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
+      // Try getting session - implicit flow
+      // sets it automatically from hash
       const {
         data: { session },
-        error,
       } = await supabase.auth.getSession();
 
-      if (error || !session) {
-        window.location.href = "/auth/login?error=oauth";
+      if (session) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", session.user.id)
+          .single();
+
+        if (profile?.role === "admin" || profile?.role === "super_admin") {
+          window.location.href = "/admin";
+        } else {
+          window.location.href = "/dashboard";
+        }
         return;
       }
 
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", session.user.id)
-        .single();
+      // No session from hash - try code exchange
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
 
-      if (profile?.role === "admin" || profile?.role === "super_admin") {
-        window.location.href = "/admin";
-      } else {
-        window.location.href = "/dashboard";
+      if (code) {
+        const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+        if (!error) {
+          const {
+            data: { session: newSession },
+          } = await supabase.auth.getSession();
+
+          if (newSession) {
+            const { data: profile } = await supabase
+              .from("profiles")
+              .select("role")
+              .eq("id", newSession.user.id)
+              .single();
+
+            if (profile?.role === "admin" || profile?.role === "super_admin") {
+              window.location.href = "/admin";
+            } else {
+              window.location.href = "/dashboard";
+            }
+            return;
+          }
+        }
       }
+
+      window.location.href = "/auth/login?error=oauth";
     };
 
     handleAuth();
@@ -44,22 +78,15 @@ export default function AuthConfirmPage() {
         background: "#FAFAF8",
       }}
     >
-      <div
+      <p
         style={{
-          textAlign: "center",
+          fontSize: 16,
+          color: "#64748B",
           fontFamily: "sans-serif",
         }}
       >
-        <p
-          style={{
-            fontSize: 16,
-            color: "#64748B",
-            marginTop: 16,
-          }}
-        >
-          Signing you in...
-        </p>
-      </div>
+        Signing you in...
+      </p>
     </div>
   );
 }
