@@ -129,21 +129,15 @@ export function LoginForm() {
   const handleGoogleSignIn = async () => {
     const supabase = createClient();
 
-    const { data, error } = await supabase.auth.signInWithOAuth({
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: `${window.location.origin}/auth/callback`,
-        skipBrowserRedirect: false,
       },
     });
 
     if (error) {
       setFormError(`Google sign-in failed: ${error.message}`);
-      return;
-    }
-
-    if (data?.url) {
-      window.location.href = data.url;
     }
   };
 
