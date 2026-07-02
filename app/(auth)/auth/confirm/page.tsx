@@ -5,67 +5,55 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function AuthConfirmPage() {
   useEffect(() => {
-    const handleAuth = async () => {
-      const supabase = createClient();
+    const supabase = createClient();
+    let redirected = false;
 
-      // Wait briefly for Supabase to process
-      // the hash fragment from implicit flow
-      await new Promise((resolve) => setTimeout(resolve, 500));
+    const goToDestination = async (userId: string) => {
+      if (redirected) return;
+      redirected = true;
 
-      // Try getting session - implicit flow
-      // sets it automatically from hash
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", userId)
+        .single();
 
-      if (session) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("role")
-          .eq("id", session.user.id)
-          .single();
-
-        if (profile?.role === "admin" || profile?.role === "super_admin") {
-          window.location.href = "/admin";
-        } else {
-          window.location.href = "/dashboard";
-        }
-        return;
+      if (profile?.role === "admin" || profile?.role === "super_admin") {
+        window.location.href = "/admin";
+      } else {
+        window.location.href = "/dashboard";
       }
-
-      // No session from hash - try code exchange
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get("code");
-
-      if (code) {
-        const { error } = await supabase.auth.exchangeCodeForSession(code);
-
-        if (!error) {
-          const {
-            data: { session: newSession },
-          } = await supabase.auth.getSession();
-
-          if (newSession) {
-            const { data: profile } = await supabase
-              .from("profiles")
-              .select("role")
-              .eq("id", newSession.user.id)
-              .single();
-
-            if (profile?.role === "admin" || profile?.role === "super_admin") {
-              window.location.href = "/admin";
-            } else {
-              window.location.href = "/dashboard";
-            }
-            return;
-          }
-        }
-      }
-
-      window.location.href = "/auth/login?error=oauth";
     };
 
-    handleAuth();
+    // detectSessionInUrl (enabled in lib/supabase/client.ts) makes the SDK
+    // exchange the ?code= for a session automatically on init. Calling
+    // exchangeCodeForSession ourselves here would consume that one-time
+    // code a second time and fail with 401 - so we just wait for the
+    // session to appear instead.
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        goToDestination(session.user.id);
+      }
+    });
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        goToDestination(session.user.id);
+      }
+    });
+
+    const timeout = setTimeout(() => {
+      if (!redirected) {
+        window.location.href = "/auth/login?error=oauth";
+      }
+    }, 6000);
+
+    return () => {
+      subscription.unsubscribe();
+      clearTimeout(timeout);
+    };
   }, []);
 
   return (
