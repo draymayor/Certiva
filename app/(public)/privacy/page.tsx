@@ -105,6 +105,11 @@ export default function PrivacyPage() {
                 third parties. We do not share your information with data brokers. Your data is
                 used only for the purposes listed above.
               </PolicyHighlight>
+              <PolicyP>
+                Certiva is a private platform and its verification credentials are platform-issued
+                trust indicators, independent of any government or regulatory identity
+                verification system.
+              </PolicyP>
             </PolicySection>
 
             <PolicySection id="storage" title="How We Store Your Information">

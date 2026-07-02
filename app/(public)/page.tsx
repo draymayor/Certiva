@@ -12,7 +12,9 @@ import { LandscapeSplit } from "@/components/home/LandscapeSplit";
 import { CertificatePreview } from "@/components/home/CertificatePreview";
 import { FAQSection } from "@/components/home/FAQSection";
 import { BlogSection } from "@/components/home/BlogSection";
-import Testimonials from "@/components/sections/Testimonials";
+// TESTIMONIALS - Hidden until real user reviews
+// are collected. Uncomment to restore.
+// import Testimonials from "@/components/sections/Testimonials";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
 export default function HomePage() {
@@ -32,7 +34,10 @@ export default function HomePage() {
       <CertificatePreview />
       <FAQSection />
       <BlogSection />
+      {/* TESTIMONIALS - Hidden until real user reviews
+          are collected. Uncomment to restore.
       <Testimonials />
+      */}
       <FinalCTA />
     </>
   );

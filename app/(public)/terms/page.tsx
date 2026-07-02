@@ -135,6 +135,15 @@ export default function TermsPage() {
                 governmental, or regulatory purposes where official identification is
                 specifically required.
               </PolicyP>
+              <PolicyP>
+                Certiva issues platform-generated trust credentials for informational and
+                trust-signaling purposes only. Certiva credentials are not government-issued
+                identity documents and do not constitute legally recognized verification under any
+                applicable regulatory framework. Certiva operates as an independent, private trust
+                infrastructure platform. Users and third parties relying on Certiva credentials do
+                so at their own discretion. Certiva makes no representation that its credentials
+                satisfy any legal, regulatory, or institutional identity verification requirement.
+              </PolicyP>
 
               <PolicyH3>Verification Decisions</PolicyH3>
               <PolicyP>

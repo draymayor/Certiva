@@ -215,7 +215,10 @@ export default function AboutPage() {
             Our mission is to create a global trust layer that allows
             individuals, businesses, and merchants to verify legitimacy once —
             and use that proof across every platform, marketplace, and
-            opportunity in the world.
+            opportunity in the world. Certiva credentials serve as
+            platform-issued indicators of verified information and are
+            independent of government-issued identity documents or regulated
+            verification frameworks.
           </p>
         </div>
 
