@@ -95,3 +95,34 @@ export async function removeAdmin(userId: string): Promise<SimpleResult> {
     return { success: false, error: "Failed to remove admin. Please try again." };
   }
 }
+
+// Generic single-row editor for platform_settings, used by every row on the
+// "Payment Settings" and "Platform Configuration" cards. Existing rows only
+// (see supabase/migrations/20260804_platform_settings.sql) — this updates,
+// it never inserts a new key.
+export async function updatePlatformSetting(key: string, value: string): Promise<SimpleResult> {
+  try {
+    const { adminId } = await requireSuperAdmin();
+    const adminSupabase = createAdminClient();
+
+    const { error } = await adminSupabase
+      .from("platform_settings")
+      .update({ value, updated_at: new Date().toISOString(), updated_by: adminId })
+      .eq("key", key);
+
+    if (error) {
+      return { success: false, error: "That didn't save. Try again in a moment." };
+    }
+
+    revalidatePath("/admin/settings");
+    if (key === "paypal_email") {
+      revalidatePath("/apply/irn");
+      revalidatePath("/apply/brn");
+      revalidatePath("/apply/tmv");
+    }
+
+    return { success: true };
+  } catch {
+    return { success: false, error: "Failed to save. Please try again." };
+  }
+}

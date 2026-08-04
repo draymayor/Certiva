@@ -15,14 +15,45 @@ export const CREDENTIAL_PRICING: Record<CredentialType, number> = {
   tmv: 119,
 };
 
-export function getPaypalEmail(): string | null {
+function getPaypalEmailFromEnv(): string | null {
   return process.env.PAYPAL_PAYMENT_EMAIL || null;
 }
 
 // A missing/unset value reads as enabled, same null-safe default The Charta
 // Fund uses for platform_settings.paypal_payment_enabled.
-export function isPaypalEnabled(): boolean {
+function isPaypalEnabledFromEnv(): boolean {
   return process.env.PAYPAL_PAYMENT_ENABLED !== "false";
+}
+
+// Reads the admin-editable PayPal address from platform_settings (key
+// "paypal_email" — edited from the "Payment Settings" card on
+// /admin/settings), falling back to the env vars if the table has no row
+// for it. Always pass the admin (service-role) client — platform_settings
+// SELECT is super_admin-only via RLS, and applicants on the payment gate
+// pages are neither admins nor super admins.
+export async function getPaypalSettings(
+  admin: SupabaseClient
+): Promise<{ email: string | null; enabled: boolean }> {
+  try {
+    const { data, error } = await admin
+      .from("platform_settings")
+      .select("value")
+      .eq("key", "paypal_email")
+      .maybeSingle();
+
+    if (error || !data) {
+      return { email: getPaypalEmailFromEnv(), enabled: isPaypalEnabledFromEnv() };
+    }
+
+    const email = data.value || null;
+    // There's no separate "enabled" row in this schema — an empty/unset
+    // address just reads as unavailable.
+    return { email, enabled: !!email };
+  } catch {
+    // platform_settings row missing/unreadable — fall back to env vars
+    // instead of breaking the payment gate.
+    return { email: getPaypalEmailFromEnv(), enabled: isPaypalEnabledFromEnv() };
+  }
 }
 
 export function generatePaymentReference(type: CredentialType, applicationId: string): string {

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { formatMonthYear, getInitials } from "@/lib/dashboard";
 import { removeAdmin } from "@/app/(admin)/admin/settings/actions";
 import { AddAdminModal } from "@/components/admin/settings/AddAdminModal";
+import { SettingRow, type SettingInputType } from "@/components/admin/settings/SettingRow";
 
 type AdminRole = "admin" | "super_admin";
 
@@ -18,6 +19,30 @@ type AdminRow = {
   createdAt: string;
   actionsCount: number;
 };
+
+type PlatformSettingRow = {
+  key: string;
+  value: string | null;
+  description: string | null;
+};
+
+const SETTING_META: Record<string, { label: string; inputType: SettingInputType }> = {
+  paypal_email: {
+    label: "PayPal Email — payments are sent to this address",
+    inputType: "email",
+  },
+  platform_name: { label: "Platform Name", inputType: "text" },
+  support_email: { label: "Support Email", inputType: "email" },
+  review_sla_hours: { label: "Review SLA (hours)", inputType: "number" },
+  maintenance_mode: { label: "Maintenance Mode", inputType: "toggle" },
+};
+
+function prettifyKey(key: string): string {
+  return key
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
 
 const AVATAR_STYLE: Record<string, { bg: string; color: string }> = {
   admin: { bg: "#EEF2FF", color: "#3B5BDB" },
@@ -96,11 +121,13 @@ export function SettingsPageClient({
   currentAdminEmail,
   admins,
   stats,
+  platformSettings,
 }: {
   currentAdminId: string;
   currentAdminEmail: string;
   admins: AdminRow[];
   stats: { totalUsers: number; totalApplications: number; totalCredentials: number };
+  platformSettings: PlatformSettingRow[];
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -116,8 +143,11 @@ export function SettingsPageClient({
     fraudAlert: true,
   });
 
-  // TODO: check maintenance_mode flag in apply flow server actions in V2
-  const [maintenanceMode, setMaintenanceMode] = useState(false);
+  const paypalRow = platformSettings.find((s) => s.key === "paypal_email");
+  const maintenanceRow = platformSettings.find((s) => s.key === "maintenance_mode");
+  const otherRows = platformSettings.filter(
+    (s) => s.key !== "paypal_email" && s.key !== "maintenance_mode"
+  );
 
   useEffect(() => {
     if (!toast) return;
@@ -305,6 +335,49 @@ export function SettingsPageClient({
         )}
       </div>
 
+      {paypalRow && (
+        <div className="mb-6 overflow-hidden rounded-card border border-[#E2E8F0] bg-white">
+          <div className="border-b border-[#E2E8F0] bg-[#F8FAFF] px-6 py-[18px]">
+            <h2 className="text-[16px] font-bold text-[#1E293B]">Payment Settings</h2>
+            <p className="text-[13px] text-[#94A3B8]">
+              Controls what applicants see on every IRN/BRN/TMV payment page.
+            </p>
+          </div>
+          <div className="px-6">
+            <SettingRow
+              settingKey={paypalRow.key}
+              label={SETTING_META[paypalRow.key]?.label ?? prettifyKey(paypalRow.key)}
+              description={paypalRow.description}
+              initialValue={paypalRow.value}
+              inputType={SETTING_META[paypalRow.key]?.inputType ?? "text"}
+              bordered={false}
+            />
+          </div>
+        </div>
+      )}
+
+      {otherRows.length > 0 && (
+        <div className="mb-6 overflow-hidden rounded-card border border-[#E2E8F0] bg-white">
+          <div className="border-b border-[#E2E8F0] bg-[#F8FAFF] px-6 py-[18px]">
+            <h2 className="text-[16px] font-bold text-[#1E293B]">Platform Configuration</h2>
+            <p className="text-[13px] text-[#94A3B8]">General platform-wide settings.</p>
+          </div>
+          <div className="px-6">
+            {otherRows.map((row, index) => (
+              <SettingRow
+                key={row.key}
+                settingKey={row.key}
+                label={SETTING_META[row.key]?.label ?? prettifyKey(row.key)}
+                description={row.description}
+                initialValue={row.value}
+                inputType={SETTING_META[row.key]?.inputType ?? "text"}
+                bordered={index !== otherRows.length - 1}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="mb-6 overflow-hidden rounded-card border border-[#E2E8F0] bg-white">
         <div className="border-b border-[#E2E8F0] bg-[#F8FAFF] px-6 py-[18px]">
           <h2 className="text-[16px] font-bold text-[#1E293B]">Platform Notifications</h2>
@@ -425,22 +498,21 @@ export function SettingsPageClient({
             </button>
           </div>
 
-          <div className="border-t border-[#FEE2E2]" />
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-[15px] font-medium text-[#1E293B]">Maintenance Mode</p>
-              <p className="mt-0.5 text-[13px] text-[#94A3B8]">
-                Temporarily disable new applications while performing maintenance.
-              </p>
-              {maintenanceMode && (
-                <p className="mt-2 text-[13px] font-medium text-[#EF4444]">
-                  Maintenance mode is active. New application submissions are disabled.
-                </p>
-              )}
-            </div>
-            <ToggleSwitch on={maintenanceMode} onClick={() => setMaintenanceMode((v) => !v)} color="#EF4444" />
-          </div>
+          {maintenanceRow && (
+            <>
+              <div className="border-t border-[#FEE2E2]" />
+              <SettingRow
+                settingKey={maintenanceRow.key}
+                label="Maintenance Mode"
+                description="Temporarily disable new applications while performing maintenance."
+                initialValue={maintenanceRow.value}
+                inputType="toggle"
+                bordered={false}
+                toggleColor="#EF4444"
+                activeNotice="Maintenance mode is active. New application submissions are disabled."
+              />
+            </>
+          )}
         </div>
       </div>
 

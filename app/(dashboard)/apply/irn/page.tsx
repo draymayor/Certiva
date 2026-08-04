@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalEmail, isPaypalEnabled } from "@/lib/payment";
+import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalSettings } from "@/lib/payment";
 import { PaymentGatePanel } from "@/components/payment/PaymentGatePanel";
 
 const INCLUDED = [
@@ -66,7 +66,11 @@ export default async function IrnPaymentGatePage() {
     redirect("/apply/irn/apply");
   }
 
-  const claimStatus = await getPaymentClaimStatus(createAdminClient(), draft.id);
+  const adminSupabase = createAdminClient();
+  const [claimStatus, paypalSettings] = await Promise.all([
+    getPaymentClaimStatus(adminSupabase, draft.id),
+    getPaypalSettings(adminSupabase),
+  ]);
 
   return (
     <div className="mx-auto w-full max-w-[680px]">
@@ -146,8 +150,8 @@ export default async function IrnPaymentGatePage() {
           ctaLabel="Pay $49 & Start Verification →"
           colorHex="#3B5BDB"
           colorBg="#EEF2FF"
-          paypalEmail={getPaypalEmail()}
-          paypalEnabled={isPaypalEnabled()}
+          paypalEmail={paypalSettings.email}
+          paypalEnabled={paypalSettings.enabled}
           referenceCode={draft.paymentReference}
           initiallyClaimed={claimStatus.claimed}
         />
