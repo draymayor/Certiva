@@ -74,7 +74,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
 
   const [{ data: allProfiles }, { data: allApplications }, { data: allCredentials }] = await Promise.all([
     adminSupabase.from("profiles").select("role"),
-    adminSupabase.from("applications").select("user_id"),
+    adminSupabase.from("applications").select("user_id").not("submitted_at", "is", null),
     adminSupabase.from("credentials").select("user_id").eq("status", "active"),
   ]);
 

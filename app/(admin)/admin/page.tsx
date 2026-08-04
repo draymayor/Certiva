@@ -34,7 +34,7 @@ export default async function AdminOverviewPage() {
     { count: totalUsers },
     { data: recentApplications },
   ] = await Promise.all([
-    adminSupabase.from("applications").select("status"),
+    adminSupabase.from("applications").select("status").not("submitted_at", "is", null),
     adminSupabase.from("credentials").select("type, status"),
     adminSupabase
       .from("profiles")
@@ -45,6 +45,7 @@ export default async function AdminOverviewPage() {
       .select(
         "id, type, status, payment_status, submitted_at, created_at, profiles!applications_user_id_fkey(full_name)"
       )
+      .not("submitted_at", "is", null)
       .order("created_at", { ascending: false })
       .limit(5),
   ]);

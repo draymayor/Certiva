@@ -2,70 +2,58 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-// TESTIMONIALS - Hidden until real user reviews are collected
-// (see app/(public)/page.tsx). Avatar URLs below are commented out
-// since they point to randomuser.me placeholder images.
 const testimonials = [
   {
     text: "I used to upload my passport to every freelance platform I joined. With Certiva, I verified once and now just share my IRN. Complete peace of mind.",
-    // image: "https://randomuser.me/api/portraits/women/1.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/women/1.jpg",
     name: "Sarah Mitchell",
     role: "Freelance Designer",
   },
   {
     text: "Getting our BRN took less than 48 hours. Now when we pitch to enterprise clients, we share our credential number and they can verify us instantly.",
-    // image: "https://randomuser.me/api/portraits/men/2.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/men/2.jpg",
     name: "James Carter",
     role: "CEO, Mensah Logistics",
   },
   {
     text: "As a marketplace operator, we required all sellers to get TMV verified. Disputes dropped significantly because buyers trust verified merchants.",
-    // image: "https://randomuser.me/api/portraits/women/3.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/women/3.jpg",
     name: "Rachel Thompson",
     role: "Marketplace Operations Lead",
   },
   {
     text: "I was skeptical at first but the verification process was straightforward. My IRN is now my digital identity everywhere I work online.",
-    // image: "https://randomuser.me/api/portraits/men/4.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/men/4.jpg",
     name: "Daniel Harris",
     role: "Remote Consultant",
   },
   {
     text: "Certiva solved a real problem for us. We no longer ask customers to upload documents — we just ask for their credential number.",
-    // image: "https://randomuser.me/api/portraits/women/5.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/women/5.jpg",
     name: "Emily Watson",
     role: "Product Manager",
   },
   {
     text: "The certificate looks incredibly professional. I attach my IRN to every proposal I send and clients immediately feel more confident working with me.",
-    // image: "https://randomuser.me/api/portraits/women/6.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/women/6.jpg",
     name: "Laura Bennett",
     role: "Independent Contractor",
   },
   {
     text: "We integrated Certiva credential checks into our onboarding flow. Verified users convert at a much higher rate than unverified ones.",
-    // image: "https://randomuser.me/api/portraits/men/7.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/men/7.jpg",
     name: "Michael Andrews",
     role: "Growth Lead",
   },
   {
     text: "My TMV credential has opened doors I didn't expect. International buyers trust me now because they can verify my merchant status independently.",
-    // image: "https://randomuser.me/api/portraits/women/8.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/women/8.jpg",
     name: "Charlotte Evans",
     role: "E-commerce Merchant",
   },
   {
     text: "The public registry is genius. Anyone can verify my credential without me having to send documents back and forth. It saves so much time.",
-    // image: "https://randomuser.me/api/portraits/men/9.jpg",
-    image: "",
+    image: "https://randomuser.me/api/portraits/men/9.jpg",
     name: "Oliver Stevens",
     role: "Business Owner",
   },

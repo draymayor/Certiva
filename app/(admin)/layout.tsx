@@ -30,7 +30,8 @@ export default async function AdminLayout({
     const { count } = await adminSupabase
       .from("applications")
       .select("id", { count: "exact", head: true })
-      .in("status", ["pending", "in_review", "more_info_required"]);
+      .in("status", ["pending", "in_review", "more_info_required"])
+      .not("submitted_at", "is", null);
 
     pendingCount = count ?? 0;
   }

@@ -34,6 +34,7 @@ export default async function CredentialsPage() {
           .select("id, type, status, payment_status, created_at")
           .eq("user_id", auth.user.id)
           .not("status", "in", "(approved,rejected)")
+          .not("submitted_at", "is", null)
           .order("created_at", { ascending: false }),
       ]);
 

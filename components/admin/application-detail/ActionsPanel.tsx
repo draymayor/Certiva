@@ -33,6 +33,9 @@ export function ActionsPanel({
   applicationId,
   status,
   paymentStatus,
+  paymentAmount,
+  paymentClaimedAt,
+  isSuperAdmin,
   adminNotes,
   credentialsToIssue,
   issuedCredentials,
@@ -40,6 +43,9 @@ export function ActionsPanel({
   applicationId: string;
   status: string;
   paymentStatus: string;
+  paymentAmount: number | null;
+  paymentClaimedAt: string | null;
+  isSuperAdmin: boolean;
   adminNotes: string | null;
   credentialsToIssue: CredentialToIssue[];
   issuedCredentials: IssuedCredential[];
@@ -151,19 +157,35 @@ export function ActionsPanel({
       </div>
 
       <div className="flex flex-col gap-3 p-5">
-        {paymentStatus === "unpaid" ? (
-          <button
-            type="button"
-            disabled={isPending}
-            onClick={handleMarkPaid}
-            className="h-11 w-full rounded-[10px] border-[1.5px] border-[#10B981] text-[14px] font-semibold text-[#10B981] transition-colors duration-150 hover:bg-[#ECFDF5] disabled:opacity-60"
-          >
-            Mark as Paid ✓
-          </button>
+        {paymentStatus === "paid" ? (
+          <div className="rounded-[10px] border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-3">
+            <p className="text-[14px] font-bold text-[#059669]">✓ Payment Confirmed</p>
+            {paymentAmount != null && (
+              <p className="mt-1 text-[13px] font-semibold text-[#065F46]">
+                ${Number(paymentAmount).toFixed(2)}
+              </p>
+            )}
+            <p className="mt-0.5 text-[12px] text-[#065F46]">Paid via PayPal</p>
+          </div>
         ) : (
-          <p className="py-2 text-center text-[13px] font-medium text-[#10B981]">
-            ✓ Payment Confirmed
-          </p>
+          <div className="rounded-[10px] border border-[#FEE2E2] bg-[#FEF2F2] px-4 py-3">
+            <p className="text-[14px] font-bold text-[#EF4444]">✗ Payment Pending</p>
+            {paymentClaimedAt && (
+              <p className="mt-1 text-[12px] leading-[1.5] text-[#991B1B]">
+                Applicant reported sending payment. Verify it in PayPal before confirming.
+              </p>
+            )}
+            {isSuperAdmin && (
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={handleMarkPaid}
+                className="mt-3 h-9 rounded-[8px] border border-[#E2E8F0] bg-white px-3 text-[12px] font-medium text-[#64748B] transition-colors duration-150 hover:bg-[#F8FAFF] disabled:opacity-60"
+              >
+                Mark as Paid (Manual Override)
+              </button>
+            )}
+          </div>
         )}
 
         {canStartReview && (

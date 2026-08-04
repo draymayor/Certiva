@@ -2,7 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { checkBRNStatus, checkIRNStatus, checkTMVStatus } from "@/lib/utils/prerequisites";
+import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalEmail, isPaypalEnabled } from "@/lib/payment";
+import { PaymentGatePanel } from "@/components/payment/PaymentGatePanel";
 
 const BASE_INCLUDED = [
   "Business address verification",
@@ -77,6 +80,14 @@ export default async function TmvPaymentGatePage() {
     ...(!hasBRN ? BRN_INCLUDED : []),
     ...(!hasIRN ? IRN_INCLUDED : []),
   ];
+
+  const draft = await findOrCreateDraftApplication(supabase, auth.user!.id, "tmv");
+
+  if (draft.paymentStatus === "paid") {
+    redirect(`/apply/tmv/apply?irnStatus=${irnStatus.status}&brnStatus=${brnStatus.status}`);
+  }
+
+  const claimStatus = await getPaymentClaimStatus(createAdminClient(), draft.id);
 
   return (
     <div className="mx-auto w-full max-w-[680px]">
@@ -180,25 +191,17 @@ export default async function TmvPaymentGatePage() {
           </div>
         </div>
 
-        <div className="p-8">
-          <Link
-            href={`/apply/tmv/apply?irnStatus=${irnStatus.status}&brnStatus=${brnStatus.status}`}
-            className="flex h-14 w-full items-center justify-center rounded-[12px] bg-[#F59E0B] text-base font-semibold text-[#1E293B] shadow-[0_4px_12px_rgba(245,158,11,0.25)] transition-all duration-200 hover:bg-[#E08E0B]"
-          >
-            Start Application — $119 →
-          </Link>
-
-          <p className="mt-3 text-center text-xs text-[#94A3B8]">
-            By starting, you agree to our{" "}
-            <Link href="/terms" className="text-primary">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="text-primary">
-              Privacy Policy
-            </Link>
-          </p>
-        </div>
+        <PaymentGatePanel
+          applicationId={draft.id}
+          amount={119}
+          ctaLabel="Pay $119 & Start Verification →"
+          colorHex="#F59E0B"
+          colorBg="#FEF3C7"
+          paypalEmail={getPaypalEmail()}
+          paypalEnabled={isPaypalEnabled()}
+          referenceCode={draft.paymentReference}
+          initiallyClaimed={claimStatus.claimed}
+        />
       </div>
     </div>
   );

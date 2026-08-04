@@ -30,7 +30,7 @@ export default async function AdminSettingsPage() {
     { data: adminProfiles },
   ] = await Promise.all([
     adminSupabase.from("profiles").select("id", { count: "exact", head: true }).eq("role", "user"),
-    adminSupabase.from("applications").select("id", { count: "exact", head: true }),
+    adminSupabase.from("applications").select("id", { count: "exact", head: true }).not("submitted_at", "is", null),
     adminSupabase.from("credentials").select("id", { count: "exact", head: true }).eq("status", "active"),
     adminSupabase
       .from("profiles")

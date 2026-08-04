@@ -30,6 +30,7 @@ export default async function DashboardOverviewPage() {
             .from("applications")
             .select("id, type, status, payment_status, submitted_at, created_at")
             .eq("user_id", auth.user.id)
+            .not("submitted_at", "is", null)
             .order("created_at", { ascending: false }),
         ]);
 

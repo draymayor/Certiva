@@ -17,3 +17,25 @@ export function createAdminClient() {
     { auth: { autoRefreshToken: false, persistSession: false } }
   );
 }
+
+// Used to notify admins of events they need to act on (e.g. a self-reported
+// PayPal payment claim) without needing a dedicated notifications table.
+export async function getAdminEmails(): Promise<string[]> {
+  const admin = createAdminClient();
+
+  const { data: admins } = await admin
+    .from("profiles")
+    .select("id")
+    .in("role", ["admin", "super_admin"]);
+
+  if (!admins || admins.length === 0) return [];
+
+  const emails = await Promise.all(
+    admins.map(async (a) => {
+      const { data } = await admin.auth.admin.getUserById(a.id);
+      return data.user?.email ?? null;
+    })
+  );
+
+  return emails.filter((e): e is string => !!e);
+}

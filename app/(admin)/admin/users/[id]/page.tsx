@@ -119,6 +119,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
         .from("applications")
         .select("id, type, status, payment_status, payment_amount, submitted_at, created_at")
         .eq("user_id", params.id)
+        .not("submitted_at", "is", null)
         .order("created_at", { ascending: false }),
       adminSupabase
         .from("credentials")

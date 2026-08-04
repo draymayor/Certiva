@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { finalizeSubmittedApplication } from "@/lib/payment";
 import { sendApplicationSubmittedEmail, sendResubmissionEmail } from "@/lib/resend/emails";
 
 export type SubmitIrnInput = {
@@ -32,25 +33,17 @@ export async function submitIrnApplicationAction(
 
   const admin = createAdminClient();
 
-  // Step A: create the real application row only on final submit.
-  const { data: application, error: insertError } = await admin
-    .from("applications")
-    .insert({
-      user_id: userId,
-      type: "irn",
-      status: "pending",
-      payment_status: "unpaid",
-      payment_amount: 49.0,
-      submitted_at: new Date().toISOString(),
-    })
-    .select("id")
-    .single();
+  // Step A: finalize the paid draft application created by the payment gate.
+  const finalized = await finalizeSubmittedApplication(admin, userId, "irn");
 
-  if (insertError || !application) {
-    return { success: false, error: "Something went wrong. Please try again." };
+  if (!finalized) {
+    return {
+      success: false,
+      error: "Payment must be completed before submitting this application. Please return to the payment page.",
+    };
   }
 
-  const applicationId = application.id as string;
+  const applicationId = finalized.id;
 
   // Step B: insert the IRN-specific application data under the real application id.
   const { error: irnError } = await admin.from("irn_applications").insert({
@@ -101,7 +94,14 @@ export async function submitIrnApplicationAction(
 
   // Step E
   try {
-    await sendApplicationSubmittedEmail(userEmail, input.fullName, "irn", applicationId);
+    await sendApplicationSubmittedEmail(
+      userEmail,
+      input.fullName,
+      "irn",
+      applicationId,
+      finalized.paymentStatus,
+      finalized.paymentAmount
+    );
   } catch {
     // Email delivery is best-effort and should never block submission.
   }

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getPaymentClaimStatus } from "@/lib/payment";
 import {
   CREDENTIAL_TYPE_NAMES,
   formatDateTime,
@@ -35,6 +37,7 @@ const ID_DOCUMENT_TYPE_LABELS: Record<string, string> = {
 
 const ACTIVITY_DOT_COLOR: Record<string, string> = {
   application_submitted: "#3B5BDB",
+  payment_claimed: "#F59E0B",
   payment_confirmed: "#10B981",
   more_info_requested: "#F59E0B",
   application_rejected: "#EF4444",
@@ -43,6 +46,7 @@ const ACTIVITY_DOT_COLOR: Record<string, string> = {
 
 const ACTIVITY_LABELS: Record<string, string> = {
   application_submitted: "Application submitted",
+  payment_claimed: "Applicant reported payment",
   payment_confirmed: "Payment confirmed",
   more_info_requested: "More information requested",
   application_rejected: "Application rejected",
@@ -75,6 +79,13 @@ async function signedUrlFor(
 
 export default async function ApplicationDetailPage({ params }: { params: { id: string } }) {
   const adminSupabase = createAdminClient();
+
+  const supabase = createClient();
+  const { data: viewerAuth } = await supabase.auth.getUser();
+  const { data: viewerProfile } = viewerAuth.user
+    ? await supabase.from("profiles").select("role").eq("id", viewerAuth.user.id).maybeSingle()
+    : { data: null };
+  const isSuperAdmin = viewerProfile?.role === "super_admin";
 
   const { data: application } = await adminSupabase
     .from("applications")
@@ -119,6 +130,7 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
       .from("applications")
       .select("id, type, status, submitted_at")
       .eq("user_id", application.user_id)
+      .not("submitted_at", "is", null)
       .order("created_at", { ascending: false }),
     adminSupabase.auth.admin.getUserById(application.user_id),
   ]);
@@ -131,6 +143,8 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
 
   const otherApplications = (userApplications ?? []).filter((a) => a.id !== application.id);
   const totalApplications = (userApplications ?? []).length;
+
+  const paymentClaimStatus = await getPaymentClaimStatus(adminSupabase, application.id);
 
   type ActivityRow = {
     action: string;
@@ -454,6 +468,9 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
             applicationId={application.id}
             status={application.status}
             paymentStatus={application.payment_status}
+            paymentAmount={application.payment_amount}
+            paymentClaimedAt={paymentClaimStatus.claimed ? paymentClaimStatus.claimedAt : null}
+            isSuperAdmin={isSuperAdmin}
             adminNotes={application.admin_notes}
             credentialsToIssue={credentialsToIssue}
             issuedCredentials={issuedForThisApplication}
