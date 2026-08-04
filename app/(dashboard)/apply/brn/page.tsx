@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { checkBRNStatus, checkIRNStatus } from "@/lib/utils/prerequisites";
-import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalEmail, isPaypalEnabled } from "@/lib/payment";
+import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalSettings } from "@/lib/payment";
 import { PaymentGatePanel } from "@/components/payment/PaymentGatePanel";
 
 const BASE_INCLUDED = [
@@ -64,7 +64,11 @@ export default async function BrnPaymentGatePage() {
     redirect(`/apply/brn/apply?irnStatus=${irnStatus.status}`);
   }
 
-  const claimStatus = await getPaymentClaimStatus(createAdminClient(), draft.id);
+  const adminSupabase = createAdminClient();
+  const [claimStatus, paypalSettings] = await Promise.all([
+    getPaymentClaimStatus(adminSupabase, draft.id),
+    getPaypalSettings(adminSupabase),
+  ]);
 
   return (
     <div className="mx-auto w-full max-w-[680px]">
@@ -168,8 +172,8 @@ export default async function BrnPaymentGatePage() {
           ctaLabel="Pay $99 & Start Verification →"
           colorHex="#10B981"
           colorBg="#ECFDF5"
-          paypalEmail={getPaypalEmail()}
-          paypalEnabled={isPaypalEnabled()}
+          paypalEmail={paypalSettings.email}
+          paypalEnabled={paypalSettings.enabled}
           referenceCode={draft.paymentReference}
           initiallyClaimed={claimStatus.claimed}
         />

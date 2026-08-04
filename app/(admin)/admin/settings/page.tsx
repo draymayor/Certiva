@@ -28,6 +28,7 @@ export default async function AdminSettingsPage() {
     { count: totalApplications },
     { count: totalCredentials },
     { data: adminProfiles },
+    { data: settingsRows },
   ] = await Promise.all([
     adminSupabase.from("profiles").select("id", { count: "exact", head: true }).eq("role", "user"),
     adminSupabase.from("applications").select("id", { count: "exact", head: true }).not("submitted_at", "is", null),
@@ -38,9 +39,11 @@ export default async function AdminSettingsPage() {
       .in("role", ["admin", "super_admin"])
       .order("role", { ascending: false })
       .order("created_at", { ascending: true }),
+    adminSupabase.from("platform_settings").select("key, value, description").order("key"),
   ]);
 
   const admins = adminProfiles ?? [];
+  const platformSettings = settingsRows ?? [];
 
   const [emailEntries, actionCountEntries] = await Promise.all([
     Promise.all(
@@ -82,6 +85,7 @@ export default async function AdminSettingsPage() {
         totalApplications: totalApplications ?? 0,
         totalCredentials: totalCredentials ?? 0,
       }}
+      platformSettings={platformSettings}
     />
   );
 }
