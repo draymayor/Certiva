@@ -13,7 +13,7 @@ import {
 
 type ActionResult = { success: true } | { success: false; error: string };
 
-async function requireAdmin(): Promise<{ adminId: string; adminName: string }> {
+async function requireAdmin(): Promise<{ adminId: string; adminName: string; role: string }> {
   const supabase = createClient();
   const { data: auth } = await supabase.auth.getUser();
 
@@ -31,7 +31,7 @@ async function requireAdmin(): Promise<{ adminId: string; adminName: string }> {
     throw new Error("Unauthorized");
   }
 
-  return { adminId: auth.user.id, adminName: adminProfile.full_name ?? "Certiva Admin" };
+  return { adminId: auth.user.id, adminName: adminProfile.full_name ?? "Certiva Admin", role: adminProfile.role };
 }
 
 function revalidateApplication(applicationId: string) {
@@ -39,10 +39,25 @@ function revalidateApplication(applicationId: string) {
   revalidatePath(`/admin/applications/${applicationId}`);
 }
 
+// Payment confirmation is normally driven by the applicant's PayPal self-report
+// plus this action — see lib/payment.ts and the claim-payment API route. This
+// manual override exists for edge cases (cash payments, discounts, a claim
+// that never came through) and is restricted to super_admin, per
+// product-rules.md's admin capability split.
 export async function markApplicationPaid(applicationId: string): Promise<ActionResult> {
   try {
-    const { adminId } = await requireAdmin();
+    const { adminId, role } = await requireAdmin();
+    if (role !== "super_admin") {
+      return { success: false, error: "Only super admins can manually mark payments as paid." };
+    }
+
     const adminSupabase = createAdminClient();
+
+    const { data: application } = await adminSupabase
+      .from("applications")
+      .select("payment_amount")
+      .eq("id", applicationId)
+      .single();
 
     const { error } = await adminSupabase
       .from("applications")
@@ -51,11 +66,12 @@ export async function markApplicationPaid(applicationId: string): Promise<Action
 
     if (error) throw error;
 
+    const amount = application?.payment_amount ?? 0;
     await adminSupabase.from("activity_log").insert({
       application_id: applicationId,
       action: "payment_confirmed",
       performed_by: adminId,
-      notes: "Payment manually confirmed by admin",
+      notes: `Payment of $${Number(amount).toFixed(2)} confirmed via Manual Override`,
     });
 
     revalidateApplication(applicationId);

@@ -67,6 +67,7 @@ export default async function ApplicationsPage() {
     `
     )
     .eq("user_id", user.id)
+    .not("submitted_at", "is", null)
     .order("created_at", { ascending: false });
 
   if (error) {

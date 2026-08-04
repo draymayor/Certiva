@@ -146,6 +146,21 @@ function TmvWizardInner() {
         return;
       }
 
+      const { data: paidDraft } = await supabase
+        .from("applications")
+        .select("id")
+        .eq("user_id", auth.user.id)
+        .eq("type", "tmv")
+        .eq("payment_status", "paid")
+        .is("submitted_at", null)
+        .limit(1)
+        .maybeSingle();
+
+      if (!paidDraft) {
+        router.replace(`/apply/tmv?irnStatus=${irnStatus}&brnStatus=${brnStatus}`);
+        return;
+      }
+
       setUserId(auth.user.id);
       setUserEmail(auth.user.email ?? "");
 

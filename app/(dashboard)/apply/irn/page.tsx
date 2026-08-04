@@ -2,6 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalEmail, isPaypalEnabled } from "@/lib/payment";
+import { PaymentGatePanel } from "@/components/payment/PaymentGatePanel";
 
 const INCLUDED = [
   "Government ID verification",
@@ -56,6 +59,14 @@ export default async function IrnPaymentGatePage() {
   if (inProgressApplication) {
     redirect(`/apply/irn/status/${inProgressApplication.id}`);
   }
+
+  const draft = await findOrCreateDraftApplication(supabase, auth.user!.id, "irn");
+
+  if (draft.paymentStatus === "paid") {
+    redirect("/apply/irn/apply");
+  }
+
+  const claimStatus = await getPaymentClaimStatus(createAdminClient(), draft.id);
 
   return (
     <div className="mx-auto w-full max-w-[680px]">
@@ -129,25 +140,17 @@ export default async function IrnPaymentGatePage() {
           </div>
         </div>
 
-        <div className="p-8">
-          <Link
-            href="/apply/irn/apply"
-            className="flex h-14 w-full items-center justify-center rounded-[12px] bg-primary text-base font-semibold text-white shadow-[0_4px_12px_rgba(59,91,219,0.25)] transition-all duration-200 hover:bg-primary-dark"
-          >
-            Start Application — $49 →
-          </Link>
-
-          <p className="mt-3 text-center text-xs text-[#94A3B8]">
-            By starting, you agree to our{" "}
-            <Link href="/terms" className="text-primary">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="text-primary">
-              Privacy Policy
-            </Link>
-          </p>
-        </div>
+        <PaymentGatePanel
+          applicationId={draft.id}
+          amount={49}
+          ctaLabel="Pay $49 & Start Verification →"
+          colorHex="#3B5BDB"
+          colorBg="#EEF2FF"
+          paypalEmail={getPaypalEmail()}
+          paypalEnabled={isPaypalEnabled()}
+          referenceCode={draft.paymentReference}
+          initiallyClaimed={claimStatus.claimed}
+        />
       </div>
     </div>
   );

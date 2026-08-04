@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { finalizeSubmittedApplication } from "@/lib/payment";
 import { sendApplicationSubmittedEmail } from "@/lib/resend/emails";
 import type { IRNStatus } from "@/lib/utils/prerequisites";
 
@@ -50,25 +51,17 @@ export async function submitBRNApplication(
 
   const admin = createAdminClient();
 
-  // Step A: create the real BRN application row only on final submit.
-  const { data: application, error: insertError } = await admin
-    .from("applications")
-    .insert({
-      user_id: verifiedUserId,
-      type: "brn",
-      status: "pending",
-      payment_status: "unpaid",
-      payment_amount: 99.0,
-      submitted_at: new Date().toISOString(),
-    })
-    .select("id")
-    .single();
+  // Step A: finalize the paid draft application created by the payment gate.
+  const finalized = await finalizeSubmittedApplication(admin, verifiedUserId, "brn");
 
-  if (insertError || !application) {
-    return { success: false, error: "Something went wrong. Please try again." };
+  if (!finalized) {
+    return {
+      success: false,
+      error: "Payment must be completed before submitting this application. Please return to the payment page.",
+    };
   }
 
-  const applicationId = application.id as string;
+  const applicationId = finalized.id;
 
   // Step B: if the applicant doesn't already hold an IRN, the IRN application
   // data is collected and stored against this same application row.
@@ -169,7 +162,14 @@ export async function submitBRNApplication(
 
   // Step F
   try {
-    await sendApplicationSubmittedEmail(verifiedEmail, formData.ownerFullName, "brn", applicationId);
+    await sendApplicationSubmittedEmail(
+      verifiedEmail,
+      formData.ownerFullName,
+      "brn",
+      applicationId,
+      finalized.paymentStatus,
+      finalized.paymentAmount
+    );
   } catch {
     // Email delivery is best-effort and should never block submission.
   }

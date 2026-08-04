@@ -125,7 +125,8 @@ export default async function AdminApplicationsPage({
     .from("applications")
     .select(
       "id, user_id, type, status, payment_status, payment_amount, submitted_at, created_at, reviewed_at, updated_at, resubmission_count, profiles!applications_user_id_fkey(full_name, country)"
-    );
+    )
+    .not("submitted_at", "is", null);
 
   if (typeFilter) {
     scopedQuery = scopedQuery.eq("type", typeFilter);
@@ -133,7 +134,7 @@ export default async function AdminApplicationsPage({
 
   const [{ data: scopedApplications }, { data: allApplications }] = await Promise.all([
     scopedQuery,
-    adminSupabase.from("applications").select("status, type"),
+    adminSupabase.from("applications").select("status, type").not("submitted_at", "is", null),
   ]);
 
   const counts: Counts = (allApplications ?? []).reduce<Counts>(

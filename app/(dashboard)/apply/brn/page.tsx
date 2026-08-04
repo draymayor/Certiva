@@ -2,7 +2,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { checkBRNStatus, checkIRNStatus } from "@/lib/utils/prerequisites";
+import { findOrCreateDraftApplication, getPaymentClaimStatus, getPaypalEmail, isPaypalEnabled } from "@/lib/payment";
+import { PaymentGatePanel } from "@/components/payment/PaymentGatePanel";
 
 const BASE_INCLUDED = [
   "Business registration verification",
@@ -54,6 +57,14 @@ export default async function BrnPaymentGatePage() {
   const irnStatus = await checkIRNStatus(supabase, auth.user!.id);
   const steps = irnStatus.status === "active" ? STEPS_WITHOUT_IRN : STEPS_WITH_IRN;
   const included = irnStatus.status === "active" ? BASE_INCLUDED : [...BASE_INCLUDED, ...IRN_INCLUDED];
+
+  const draft = await findOrCreateDraftApplication(supabase, auth.user!.id, "brn");
+
+  if (draft.paymentStatus === "paid") {
+    redirect(`/apply/brn/apply?irnStatus=${irnStatus.status}`);
+  }
+
+  const claimStatus = await getPaymentClaimStatus(createAdminClient(), draft.id);
 
   return (
     <div className="mx-auto w-full max-w-[680px]">
@@ -151,25 +162,17 @@ export default async function BrnPaymentGatePage() {
           </div>
         </div>
 
-        <div className="p-8">
-          <Link
-            href={`/apply/brn/apply?irnStatus=${irnStatus.status}`}
-            className="flex h-14 w-full items-center justify-center rounded-[12px] bg-status-verified text-base font-semibold text-white shadow-[0_4px_12px_rgba(16,185,129,0.25)] transition-all duration-200 hover:bg-[#0D9D6E]"
-          >
-            Start Application — $99 →
-          </Link>
-
-          <p className="mt-3 text-center text-xs text-[#94A3B8]">
-            By starting, you agree to our{" "}
-            <Link href="/terms" className="text-primary">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link href="/privacy" className="text-primary">
-              Privacy Policy
-            </Link>
-          </p>
-        </div>
+        <PaymentGatePanel
+          applicationId={draft.id}
+          amount={99}
+          ctaLabel="Pay $99 & Start Verification →"
+          colorHex="#10B981"
+          colorBg="#ECFDF5"
+          paypalEmail={getPaypalEmail()}
+          paypalEnabled={isPaypalEnabled()}
+          referenceCode={draft.paymentReference}
+          initiallyClaimed={claimStatus.claimed}
+        />
       </div>
     </div>
   );

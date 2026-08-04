@@ -20,15 +20,12 @@ export async function GET(request: NextRequest) {
             new Date(data.user.last_sign_in_at).getTime()
         ) < 5000;
 
-      if (isNewUser) {
-        const fullName =
-          data.user.user_metadata?.full_name ??
-          data.user.user_metadata?.name ??
-          data.user.email ??
-          "there";
+      const oauthFullName =
+        data.user.user_metadata?.full_name ?? data.user.user_metadata?.name ?? null;
 
+      if (isNewUser) {
         try {
-          await sendWelcomeEmail(data.user.email!, fullName);
+          await sendWelcomeEmail(data.user.email!, oauthFullName ?? data.user.email ?? "there");
         } catch {
           // Email delivery is best-effort and should never block sign-in.
         }
@@ -36,9 +33,17 @@ export async function GET(request: NextRequest) {
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role")
+        .select("role, full_name")
         .eq("id", data.user.id)
         .single();
+
+      // The handle_new_user trigger only sets `id` on the profiles row — it
+      // has no access to OAuth provider metadata. Email/password sign-up
+      // fills full_name explicitly via completeRegistration(); OAuth sign-in
+      // never did, so it backfills it here on first login instead.
+      if (profile && !profile.full_name && oauthFullName) {
+        await supabase.from("profiles").update({ full_name: oauthFullName }).eq("id", data.user.id);
+      }
 
       if (profile?.role === "admin" || profile?.role === "super_admin") {
         return NextResponse.redirect(new URL("/admin", origin));

@@ -108,6 +108,21 @@ function BrnWizardInner() {
         return;
       }
 
+      const { data: paidDraft } = await supabase
+        .from("applications")
+        .select("id")
+        .eq("user_id", auth.user.id)
+        .eq("type", "brn")
+        .eq("payment_status", "paid")
+        .is("submitted_at", null)
+        .limit(1)
+        .maybeSingle();
+
+      if (!paidDraft) {
+        router.replace(`/apply/brn?irnStatus=${irnStatus}`);
+        return;
+      }
+
       setUserId(auth.user.id);
       setUserEmail(auth.user.email ?? "");
 

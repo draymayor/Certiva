@@ -154,11 +154,20 @@ export async function sendApplicationSubmittedEmail(
   email: string,
   fullName: string,
   type: string,
-  applicationId: string
+  applicationId: string,
+  paymentStatus: string = "unpaid",
+  paymentAmount?: number | null
 ) {
   const first = getFirstName(fullName);
   const typeName = TYPE_NAMES[type.toLowerCase()] ?? type.toUpperCase();
   const typeColor = TYPE_COLORS[type.toLowerCase()] ?? { text: "#3B5BDB", bg: "#EEF2FF" };
+
+  const paymentRow =
+    paymentStatus === "paid"
+      ? `<span style="font-size:13px;font-weight:600;color:#10B981;">&#10003; Confirmed${
+          paymentAmount != null ? ` — $${paymentAmount.toFixed(2)}` : ""
+        }</span>`
+      : `<span style="font-size:13px;font-weight:600;color:#94A3B8;">Pending</span>`;
 
   const content = `
 <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-0.01em;">Application Submitted</h1>
@@ -194,7 +203,7 @@ export async function sendApplicationSubmittedEmail(
         </tr>
         <tr>
           <td style="padding:10px 0;font-size:13px;color:#94A3B8;">Payment</td>
-          <td style="padding:10px 0;font-size:13px;font-weight:600;color:#F59E0B;">Pending confirmation</td>
+          <td style="padding:10px 0;">${paymentRow}</td>
         </tr>
       </table>
     </td>
@@ -213,6 +222,53 @@ ${ctaButton("View Application Status →", `${APP_URL}/apply/${type.toLowerCase(
     `Your ${typeName} application has been submitted`,
     baseTemplate("#3B5BDB", content)
   );
+}
+
+// ─── EMAIL — PAYMENT CLAIMED (to admin) ─────────────────────────────────────
+
+// Sent to every admin/super_admin when an applicant self-reports having sent
+// a PayPal payment. This is a notification only — it does not confirm
+// anything. Admin must verify the transfer in their own PayPal account and
+// then click "Mark as Paid" on the application before payment_status
+// actually changes. Mirrors The Charta Fund's sendPaymentClaimedEmail.
+export async function sendPaymentClaimedEmail(
+  to: string,
+  applicantName: string,
+  type: string,
+  applicationId: string,
+  paymentReference: string,
+  amount: number
+) {
+  const typeName = TYPE_NAMES[type.toLowerCase()] ?? type.toUpperCase();
+
+  const content = `
+<h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-0.01em;">Payment Reported</h1>
+<p style="margin:0 0 24px;font-size:15px;color:#64748B;line-height:1.7;">${applicantName} reports having sent a PayPal payment for their ${typeName} application. Verify it in your own PayPal account, then confirm it in the admin panel.</p>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #E2E8F0;border-radius:10px;overflow:hidden;margin-bottom:24px;">
+  <tr>
+    <td style="padding:0 16px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="padding:12px 0;border-bottom:1px solid #F8FAFF;font-size:13px;color:#94A3B8;width:45%;">Application ID</td>
+          <td style="padding:12px 0;border-bottom:1px solid #F8FAFF;font-size:13px;font-weight:600;color:#1E293B;font-family:monospace;">${applicationId}</td>
+        </tr>
+        <tr>
+          <td style="padding:12px 0;border-bottom:1px solid #F8FAFF;font-size:13px;color:#94A3B8;">Reference Code</td>
+          <td style="padding:12px 0;border-bottom:1px solid #F8FAFF;font-size:13px;font-weight:600;color:#1E293B;font-family:monospace;">${paymentReference}</td>
+        </tr>
+        <tr>
+          <td style="padding:12px 0;font-size:13px;color:#94A3B8;">Amount</td>
+          <td style="padding:12px 0;font-size:13px;font-weight:600;color:#1E293B;">$${amount.toFixed(2)}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+${ctaButton("Review Application →", `${APP_URL}/admin/applications/${applicationId}`)}`;
+
+  await sendEmail(to, `Payment reported for a ${typeName} application`, baseTemplate("#3B5BDB", content));
 }
 
 // ─── EMAIL 3 — MORE INFO REQUIRED ───────────────────────────────────────────

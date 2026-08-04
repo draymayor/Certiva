@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { finalizeSubmittedApplication } from "@/lib/payment";
 import { sendApplicationSubmittedEmail } from "@/lib/resend/emails";
 import type { IRNStatus, BRNStatus } from "@/lib/utils/prerequisites";
 
@@ -63,25 +64,17 @@ export async function submitTMVApplication(
 
   const admin = createAdminClient();
 
-  // Step A: create the real TMV application row only on final submit.
-  const { data: application, error: insertError } = await admin
-    .from("applications")
-    .insert({
-      user_id: verifiedUserId,
-      type: "tmv",
-      status: "pending",
-      payment_status: "unpaid",
-      payment_amount: 119.0,
-      submitted_at: new Date().toISOString(),
-    })
-    .select("id")
-    .single();
+  // Step A: finalize the paid draft application created by the payment gate.
+  const finalized = await finalizeSubmittedApplication(admin, verifiedUserId, "tmv");
 
-  if (insertError || !application) {
-    return { success: false, error: "Something went wrong. Please try again." };
+  if (!finalized) {
+    return {
+      success: false,
+      error: "Payment must be completed before submitting this application. Please return to the payment page.",
+    };
   }
 
-  const applicationId = application.id as string;
+  const applicationId = finalized.id;
 
   // Step B: if the applicant doesn't already hold an IRN, that data rides
   // along on this same application row.
@@ -211,7 +204,9 @@ export async function submitTMVApplication(
       verifiedEmail,
       formData.ownerFullName || formData.fullName || "there",
       "tmv",
-      applicationId
+      applicationId,
+      finalized.paymentStatus,
+      finalized.paymentAmount
     );
   } catch {
     // Email delivery is best-effort and should never block submission.

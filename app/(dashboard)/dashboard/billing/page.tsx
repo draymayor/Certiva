@@ -18,6 +18,7 @@ export default async function BillingPage() {
           "id, type, status, payment_status, payment_amount, payment_reference, created_at, submitted_at"
         )
         .eq("user_id", auth.user.id)
+        .not("submitted_at", "is", null)
         .order("created_at", { ascending: false });
 
       applications = data ?? [];
