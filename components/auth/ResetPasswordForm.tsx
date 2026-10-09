@@ -59,6 +59,15 @@ export function ResetPasswordForm() {
       setPageState((current) => (current === "loading" ? "expired" : current));
     }, 4000);
 
+    // /auth/confirm verifies the recovery token on the previous page, so the session
+    // may already exist by the time this page mounts and no event will fire.
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        if (expiredTimeout.current) clearTimeout(expiredTimeout.current);
+        setPageState("form");
+      }
+    });
+
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
         if (expiredTimeout.current) clearTimeout(expiredTimeout.current);
