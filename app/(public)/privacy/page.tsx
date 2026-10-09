@@ -39,7 +39,7 @@ export default function PrivacyPage() {
               <PolicyP>
                 Certiva collects information that is necessary to verify your identity, business,
                 or merchant status and to provide you with a verified credential. We collect only
-                what we need — nothing more.
+                what we need, nothing more.
               </PolicyP>
 
               <PolicyH3>Account Information</PolicyH3>
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
                 items={[
                   "Full name",
                   "Email address",
-                  "Password (stored as a one-way hash — never in plain text)",
+                  "Password (stored as a one-way hash, never in plain text)",
                   "Phone number",
                   "Country of residence",
                   "Date of birth",
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
               <PolicyHighlight>
                 Certiva does not collect payment card information directly. All payments are
                 processed by a third-party payment processor. We receive only a payment
-                confirmation — never your card details.
+                confirmation, never your card details.
               </PolicyHighlight>
             </PolicySection>
 
@@ -136,8 +136,8 @@ export default function PrivacyPage() {
 
               <PolicyH3>Credential Data</PolicyH3>
               <PolicyP>
-                Your issued credential data — including your credential number, credential type,
-                and verification status — is stored in Certiva&apos;s database with row-level
+                Your issued credential data, including your credential number, credential type,
+                and verification status, is stored in Certiva&apos;s database with row-level
                 security enforced. Only the minimum information required for public verification
                 is accessible via the public registry.
               </PolicyP>
@@ -196,10 +196,10 @@ export default function PrivacyPage() {
               </PolicyP>
               <PolicyList
                 items={[
-                  "Supabase — database and file storage infrastructure",
-                  "Resend — transactional email delivery",
-                  "Vercel — website hosting and deployment",
-                  "Payment processor — payment processing (card data never reaches Certiva servers)",
+                  "Supabase - database and file storage infrastructure",
+                  "Resend - transactional email delivery",
+                  "Vercel - website hosting and deployment",
+                  "Payment processor - payment processing (card data never reaches Certiva servers)",
                 ]}
               />
               <PolicyP>
@@ -271,9 +271,9 @@ export default function PrivacyPage() {
               </PolicyP>
               <PolicyList
                 items={[
-                  "Authentication session cookie — keeps you logged in to your Certiva account",
-                  "Security cookie — protects against cross-site request forgery attacks",
-                  "Preference cookie — remembers your language and display preferences",
+                  "Authentication session cookie - keeps you logged in to your Certiva account",
+                  "Security cookie - protects against cross-site request forgery attacks",
+                  "Preference cookie - remembers your language and display preferences",
                 ]}
               />
               <PolicyP>

@@ -114,7 +114,7 @@ export default async function BrnPaymentGatePage() {
             <p className="text-sm font-semibold text-primary">IRN included at no extra cost</p>
             <p className="mt-1 text-[13px] leading-[1.5] text-[#475569]">
               Since you don&apos;t yet hold an Identity Reference Number, your IRN verification
-              will be completed as part of this application — no additional charge.
+              will be completed as part of this application, no additional charge.
             </p>
           </div>
         )}

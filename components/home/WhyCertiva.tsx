@@ -4,7 +4,7 @@ const FEATURES = [
   {
     step: "Feature 01",
     title: "AI-Assisted Verification",
-    body: "Certiva's verification engine cross-references your documents against trusted data issuers and registries — fast, accurate, and privacy-preserving.",
+    body: "Certiva's verification engine cross-references your documents against trusted data issuers and registries, fast, accurate, and privacy-preserving.",
     tint: "#EEF2FF",
     titleColor: "#3B5BDB",
     image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80",
@@ -13,7 +13,7 @@ const FEATURES = [
   {
     step: "Feature 02",
     title: "Privacy First",
-    body: "Credential numbers are the only public identifier — never personal data.",
+    body: "Credential numbers are the only public identifier, never personal data.",
     tint: "#ECFDF5",
     titleColor: "#10B981",
     image: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=80",
@@ -49,7 +49,7 @@ const FEATURES = [
   {
     step: "Feature 06",
     title: "Public Verification Registry",
-    body: "Anyone can confirm a credential is real — without ever seeing your private data.",
+    body: "Anyone can confirm a credential is real, without ever seeing your private data.",
     tint: "#E0F2FE",
     titleColor: "#0284C7",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",

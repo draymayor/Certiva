@@ -15,7 +15,7 @@ export type CertificateCredential = {
 export function CertificateCard({ credential }: { credential: CertificateCredential }) {
   const type = credential.type.toUpperCase();
   const color = CREDENTIAL_COLORS[credential.type.toLowerCase()] ?? "#3B5BDB";
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://certiva.co";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://certiva.space";
   const verifyUrl = `${appUrl}/verify?credential=${encodeURIComponent(
     credential.credential_number
   )}`;
@@ -70,7 +70,7 @@ export function CertificateCard({ credential }: { credential: CertificateCredent
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-[#94A3B8]">Holder</span>
             <span className="text-sm font-semibold text-heading">
-              {credential.full_name ?? "—"}
+              {credential.full_name ?? "-"}
             </span>
           </div>
           <div className="flex items-center justify-between gap-3">

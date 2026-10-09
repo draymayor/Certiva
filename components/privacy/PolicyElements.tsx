@@ -31,7 +31,7 @@ export function PolicyList({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="relative border-b border-warm-white py-2 pl-5 text-[15px] leading-[1.7] text-body before:absolute before:left-0 before:font-bold before:text-primary before:content-['—'] sm:text-base"
+          className="relative border-b border-warm-white py-2 pl-5 text-[15px] leading-[1.7] text-body before:absolute before:left-0 before:font-bold before:text-primary before:content-['-'] sm:text-base"
         >
           {item}
         </li>

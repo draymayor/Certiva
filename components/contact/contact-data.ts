@@ -19,7 +19,7 @@ export const REASONS: { id: ReasonId; title: string; description: string }[] = [
   {
     id: "general",
     title: "General Question",
-    description: "Anything else — we are happy to help",
+    description: "Anything else, we are happy to help",
   },
 ];
 
@@ -33,7 +33,7 @@ export const INFO_PANELS: Record<
 > = {
   application: {
     heading: "We are here to help",
-    body: "If you have questions about your verification application, need to check your credential status, or want to understand what happens next — send us a message and we will get back to you within 24–48 hours.",
+    body: "If you have questions about your verification application, need to check your credential status, or want to understand what happens next, send us a message and we will get back to you within 24–48 hours.",
     blocks: [
       { type: "simple", label: "RESPONSE TIME", value: "24–48 hours", sub: "on business days" },
       { type: "simple", label: "SUPPORT EMAIL", value: "support@certiva.space" },
@@ -66,7 +66,7 @@ export const INFO_PANELS: Record<
   },
   privacy: {
     heading: "Your Privacy Matters",
-    body: "Certiva is committed to handling your data with the highest standards. If you want to access, correct, or delete your data — or if you have a complaint about how your information was handled — we will respond within 30 days as required by applicable privacy regulations.",
+    body: "Certiva is committed to handling your data with the highest standards. If you want to access, correct, or delete your data, or if you have a complaint about how your information was handled, we will respond within 30 days as required by applicable privacy regulations.",
     blocks: [
       {
         type: "list",

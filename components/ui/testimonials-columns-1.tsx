@@ -28,7 +28,7 @@ const testimonials = [
     role: "Remote Consultant",
   },
   {
-    text: "Certiva solved a real problem for us. We no longer ask customers to upload documents — we just ask for their credential number.",
+    text: "Certiva solved a real problem for us. We no longer ask customers to upload documents, we just ask for their credential number.",
     image: "https://randomuser.me/api/portraits/women/5.jpg",
     name: "Emily Watson",
     role: "Product Manager",

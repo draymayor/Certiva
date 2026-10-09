@@ -33,7 +33,7 @@ export function ProfileHeroCard({
             {roleLabel(role)}
           </span>
           <span className="text-[13px] text-[#94A3B8]">
-            Member since {createdAt ? formatMonthYear(createdAt) : "—"}
+            Member since {createdAt ? formatMonthYear(createdAt) : "-"}
           </span>
         </div>
       </div>

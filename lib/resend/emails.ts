@@ -109,7 +109,7 @@ export async function sendWelcomeEmail(email: string, fullName: string) {
 <h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-0.01em;">Welcome to Certiva</h1>
 <p style="margin:0 0 24px;font-size:15px;color:#64748B;line-height:1.7;">Hi ${first}, your account has been created successfully.</p>
 
-<p style="margin:0 0 20px;font-size:15px;color:#475569;line-height:1.7;">Certiva is your global trust infrastructure platform. Verify your identity, business, or merchant status once — and use that proof everywhere.</p>
+<p style="margin:0 0 20px;font-size:15px;color:#475569;line-height:1.7;">Certiva is your global trust infrastructure platform. Verify your identity, business, or merchant status once, and use that proof everywhere.</p>
 
 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
   <tr>
@@ -165,7 +165,7 @@ export async function sendApplicationSubmittedEmail(
   const paymentRow =
     paymentStatus === "paid"
       ? `<span style="font-size:13px;font-weight:600;color:#10B981;">&#10003; Confirmed${
-          paymentAmount != null ? ` — $${paymentAmount.toFixed(2)}` : ""
+          paymentAmount != null ? ` - $${paymentAmount.toFixed(2)}` : ""
         }</span>`
       : `<span style="font-size:13px;font-weight:600;color:#94A3B8;">Pending</span>`;
 
@@ -591,7 +591,7 @@ export async function sendContactConfirmationEmail(
 
   await sendEmail(
     email,
-    "We received your message — Certiva Support",
+    "We received your message - Certiva Support",
     baseTemplate("#3B5BDB", content)
   );
 }

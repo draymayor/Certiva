@@ -30,7 +30,7 @@ const PRODUCTS = [
     accentText: "text-primary",
     accentBg: "bg-primary-light",
     name: "Identity Reference Number",
-    body: "Verify your personal identity once. Your IRN becomes your universal proof of legitimacy — accepted across platforms, marketplaces, and opportunities worldwide.",
+    body: "Verify your personal identity once. Your IRN becomes your universal proof of legitimacy, accepted across platforms, marketplaces, and opportunities worldwide.",
     price: "$49",
     cta: "Get Your IRN →",
     buttonClass: "bg-primary text-white hover:bg-primary-dark",
@@ -136,7 +136,7 @@ const PRINCIPLES = [
   {
     number: "05",
     title: "Accessibility",
-    desc: "Certiva is built for everyone — not just those in developed markets with perfect documentation.",
+    desc: "Certiva is built for everyone, not just those in developed markets with perfect documentation.",
   },
   {
     number: "06",
@@ -172,7 +172,7 @@ export default function AboutPage() {
             </p>
             <p className="mt-4 max-w-[480px] text-lg leading-[1.7] text-body">
               Certiva exists to fix that. We issue verified credentials that
-              let people and businesses prove legitimacy once — and use that
+              let people and businesses prove legitimacy once, and use that
               proof everywhere.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -213,7 +213,7 @@ export default function AboutPage() {
           </h2>
           <p className="mt-6 text-lg leading-[1.8] text-body">
             Our mission is to create a global trust layer that allows
-            individuals, businesses, and merchants to verify legitimacy once —
+            individuals, businesses, and merchants to verify legitimacy once,
             and use that proof across every platform, marketplace, and
             opportunity in the world. Certiva credentials serve as
             platform-issued indicators of verified information and are
@@ -278,7 +278,7 @@ export default function AboutPage() {
               <p>
                 The internet allows anyone to create an account, launch a
                 business, or start selling products. That openness is
-                powerful — but it creates serious uncertainty.
+                powerful, but it creates serious uncertainty.
               </p>
               <p>
                 People do not know who is real. Businesses cannot prove
@@ -286,7 +286,7 @@ export default function AboutPage() {
                 buyers have no way to verify them. Platforms spend millions
                 building their own verification systems that still fail.
               </p>
-              <p>Certiva was built to solve this — permanently.</p>
+              <p>Certiva was built to solve this, permanently.</p>
             </div>
 
             <div className="mt-6 flex flex-col gap-4">
@@ -420,7 +420,7 @@ export default function AboutPage() {
               </p>
               <p>
                 Certiva works differently. You verify once. After that, you
-                share only a credential number — never your documents, never
+                share only a credential number, never your documents, never
                 your personal details. Platforms get the proof they need. You
                 keep everything else.
               </p>
@@ -482,7 +482,7 @@ export default function AboutPage() {
             <p className="mt-4 text-lg text-body">
               Certiva accepts identity and business documents from over 200
               countries. Whether you are in Lagos, London, Singapore, or São
-              Paulo — your credential is recognized everywhere Certiva is
+              Paulo, your credential is recognized everywhere Certiva is
               trusted.
             </p>
           </div>
@@ -538,7 +538,7 @@ export default function AboutPage() {
                     <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-status-verified" />
                     <div>
                       <p className="text-sm font-bold text-heading">
-                        {item.code} — {item.name}{" "}
+                        {item.code} - {item.name}{" "}
                         <span className="text-primary">{item.price}</span>
                       </p>
                     </div>

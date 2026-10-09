@@ -28,7 +28,7 @@ type PlatformSettingRow = {
 
 const SETTING_META: Record<string, { label: string; inputType: SettingInputType }> = {
   paypal_email: {
-    label: "PayPal Email — payments are sent to this address",
+    label: "PayPal Email - payments are sent to this address",
     inputType: "email",
   },
   platform_name: { label: "Platform Name", inputType: "text" },
@@ -269,7 +269,7 @@ export function SettingsPageClient({
 
                   <div className="min-w-0 flex-1">
                     <p className="text-[15px] font-bold text-[#1E293B]">{admin.fullName || "Unnamed admin"}</p>
-                    <p className="mt-0.5 text-[13px] text-[#94A3B8]">{admin.email || "—"}</p>
+                    <p className="mt-0.5 text-[13px] text-[#94A3B8]">{admin.email || "-"}</p>
                     <p className="mt-0.5 text-[12px] text-[#CBD5E1]">
                       {admin.actionsCount} admin action{admin.actionsCount === 1 ? "" : "s"}
                     </p>

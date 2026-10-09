@@ -33,7 +33,7 @@ function DetailRow({ label, value }: { label: string; value: React.ReactNode }) 
 function PrivacyNote() {
   return (
     <div className="mt-6 flex items-start gap-2 border-t border-border pt-6">
-      <span className="mt-0.5 text-[#94A3B8]">—</span>
+      <span className="mt-0.5 text-[#94A3B8]">-</span>
       <p className="text-[13px] leading-[1.5] text-[#94A3B8]">
         Personal documents, contact details, and private information are never disclosed through
         this registry.
@@ -80,10 +80,10 @@ export function VerifyResultCard({
         <div className="mt-5 rounded-xl bg-[#FEF2F2] px-5 py-4">
           <p className="text-[13px] font-semibold text-status-rejected">Common reasons:</p>
           <ul className="mt-2 flex flex-col gap-1 text-[13px] leading-[1.8] text-status-rejected">
-            <li>— The credential number may contain a typo</li>
-            <li>— Credential numbers are case-sensitive (use uppercase)</li>
-            <li>— The credential may not yet be issued</li>
-            <li>— Format must be: IRN-XXXX-XXXX-XXXX</li>
+            <li>- The credential number may contain a typo</li>
+            <li>- Credential numbers are case-sensitive (use uppercase)</li>
+            <li>- The credential may not yet be issued</li>
+            <li>- Format must be: IRN-XXXX-XXXX-XXXX</li>
           </ul>
         </div>
 
@@ -131,7 +131,7 @@ export function VerifyResultCard({
         }
       />
       <DetailRow label="TYPE" value={CREDENTIAL_TYPE_NAMES[result.type]} />
-      <DetailRow label="CREDENTIAL HOLDER" value={result.full_name ?? "—"} />
+      <DetailRow label="CREDENTIAL HOLDER" value={result.full_name ?? "-"} />
       <DetailRow label="ISSUED" value={formatMonthYear(result.issued_at)} />
       <DetailRow
         label="VALID UNTIL"

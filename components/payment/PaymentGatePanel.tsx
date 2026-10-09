@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, CreditCard } from "lucide-react";
 
-const CARD_UNAVAILABLE_MESSAGE = "Card payment isn't available yet — use PayPal below.";
+const CARD_UNAVAILABLE_MESSAGE = "Card payment isn't available yet, use PayPal below.";
 
 function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -150,10 +150,10 @@ export function PaymentGatePanel({
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#10B981] text-white">
             <Check className="size-6" />
           </span>
-          <p className="text-[16px] font-bold text-[#065F46]">Payment reported — pending verification</p>
+          <p className="text-[16px] font-bold text-[#065F46]">Payment reported - pending verification</p>
           <p className="max-w-[420px] text-[14px] leading-[1.6] text-[#065F46]">
             We&apos;ve notified our team to verify your payment in PayPal. This page will unlock your
-            application automatically as soon as it&apos;s confirmed — usually within a few hours.
+            application automatically as soon as it&apos;s confirmed, usually within a few hours.
             We&apos;ll also email you.
           </p>
         </div>
@@ -189,7 +189,7 @@ export function PaymentGatePanel({
                 </div>
               ) : (
                 <p className="mt-3 rounded-[8px] border border-[#FEE2E2] bg-[#FEF2F2] px-3 py-2 text-[13px] text-[#991B1B]">
-                  PayPal payment isn&apos;t available right now — check back soon or{" "}
+                  PayPal payment isn&apos;t available right now, check back soon or{" "}
                   <a href="/contact" className="underline">
                     contact support
                   </a>

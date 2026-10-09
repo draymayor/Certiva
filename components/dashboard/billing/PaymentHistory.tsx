@@ -93,7 +93,7 @@ export function PaymentHistory({ applications }: { applications: BillingApplicat
                       {formatUSD(app.payment_amount)}
                     </span>
                   ) : (
-                    <span className="text-[15px] text-[#94A3B8]">—</span>
+                    <span className="text-[15px] text-[#94A3B8]">$0</span>
                   )}
                 </div>
                 <div style={{ width: COLUMNS[2].width }} className="shrink-0">
@@ -112,7 +112,7 @@ export function PaymentHistory({ applications }: { applications: BillingApplicat
                       {app.payment_reference}
                     </span>
                   ) : (
-                    <span className="text-[13px] text-[#94A3B8]">—</span>
+                    <span className="text-[13px] text-[#94A3B8]">-</span>
                   )}
                 </div>
                 <div style={{ width: COLUMNS[4].width }} className="shrink-0">
@@ -149,7 +149,7 @@ export function PaymentHistory({ applications }: { applications: BillingApplicat
                     Amount
                   </p>
                   <p className="mt-1 text-sm text-heading">
-                    {app.payment_amount !== null ? formatUSD(app.payment_amount) : "—"}
+                    {app.payment_amount !== null ? formatUSD(app.payment_amount) : "$0"}
                   </p>
                 </div>
                 <div>
@@ -167,7 +167,7 @@ export function PaymentHistory({ applications }: { applications: BillingApplicat
                     Payment Ref
                   </p>
                   <p className="mt-1 truncate font-mono text-sm text-heading">
-                    {app.payment_reference ?? "—"}
+                    {app.payment_reference ?? "-"}
                   </p>
                 </div>
                 <div>

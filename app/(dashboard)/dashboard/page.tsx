@@ -11,7 +11,6 @@ export default async function DashboardOverviewPage() {
   const supabase = createClient();
 
   let fullName: string | null = null;
-  let createdAt: string | null = null;
   let credentials: Credential[] = [];
   let applications: Application[] = [];
 
@@ -35,7 +34,6 @@ export default async function DashboardOverviewPage() {
         ]);
 
       fullName = profile?.full_name ?? null;
-      createdAt = profile?.created_at ?? null;
       credentials = credentialRows ?? [];
       applications = applicationRows ?? [];
     }
@@ -74,7 +72,6 @@ export default async function DashboardOverviewPage() {
           activeCredentialsCount={activeCredentialsCount}
           applicationCounts={applicationCounts}
           verificationPercent={verificationPercent}
-          createdAt={createdAt}
         />
       </div>
 

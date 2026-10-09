@@ -88,7 +88,7 @@ function truncateCredentialNumber(value: string): string {
 }
 
 function formatAmount(amount: number | null): string {
-  if (amount === null || amount === undefined) return "—";
+  if (amount === null || amount === undefined) return "$0.00";
   return `$${Number(amount).toFixed(2)}`;
 }
 

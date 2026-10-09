@@ -176,7 +176,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
             <h1 className="text-[24px] font-bold tracking-[-0.01em] text-[#1E293B]">
               {profile.full_name || "Unknown User"}
             </h1>
-            <p className="mt-1 text-[14px] text-[#64748B]">{email || "—"}</p>
+            <p className="mt-1 text-[14px] text-[#64748B]">{email || "-"}</p>
             {rolePill && (
               <span
                 className="mt-1.5 inline-flex rounded-badge px-2.5 py-1 text-[11px] font-bold"
@@ -214,8 +214,8 @@ export default async function UserDetailPage({ params }: { params: { id: string 
               <h2 className="text-[15px] font-bold text-[#1E293B]">Account Information</h2>
             </div>
             <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
-              <InfoItem label="Full Name" value={profile.full_name || "—"} />
-              <InfoItem label="Email" value={email || "—"} mono />
+              <InfoItem label="Full Name" value={profile.full_name || "-"} />
+              <InfoItem label="Email" value={email || "-"} mono />
               <InfoItem label="Phone" value={profile.phone || "Not provided"} />
               <InfoItem label="Country" value={profile.country || "Not provided"} />
               <InfoItem

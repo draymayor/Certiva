@@ -13,7 +13,7 @@ export default function ContactPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-[520px] text-lg leading-[1.7] text-body">
             Whether you have a question about your application, want to partner with Certiva, or
-            need help with your credential — we are here.
+            need help with your credential, we are here.
           </p>
         </div>
       </section>

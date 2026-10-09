@@ -404,9 +404,9 @@ export default async function AdminCredentialsPage({
                       <p className="truncate text-[14px] font-medium text-[#1E293B]">
                         {row.fullName || "Unknown holder"}
                       </p>
-                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "—"}</p>
+                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "-"}</p>
                       <p className="hidden truncate text-[12px] text-[#94A3B8] lg:block">
-                        {row.country || "—"}
+                        {row.country || "-"}
                       </p>
                     </div>
                   </div>
