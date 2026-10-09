@@ -45,13 +45,6 @@ export default async function DashboardOverviewPage() {
   const activeCredentialsCount = credentials.filter((c) => c.status === "active").length;
   const verificationPercent = Math.round((activeCredentialsCount / 3) * 100);
 
-  const applicationCounts = {
-    total: applications.length,
-    pending: applications.filter((a) => a.status === "pending").length,
-    approved: applications.filter((a) => a.status === "approved").length,
-    rejected: applications.filter((a) => a.status === "rejected").length,
-  };
-
   const showGetStarted = credentials.length === 0 && applications.length === 0;
   const visibleCredentials = credentials.slice(0, 3);
 
@@ -70,7 +63,6 @@ export default async function DashboardOverviewPage() {
       <div className="mt-8">
         <StatsRow
           activeCredentialsCount={activeCredentialsCount}
-          applicationCounts={applicationCounts}
           verificationPercent={verificationPercent}
         />
       </div>

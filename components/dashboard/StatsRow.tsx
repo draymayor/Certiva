@@ -1,7 +1,13 @@
-function StatCard({ children }: { children: React.ReactNode }) {
+function StatCard({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
-      className="rounded-card border border-border bg-surface-white p-6"
+      className={`rounded-card border border-border bg-surface-white p-6 ${className}`}
       style={{ boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}
     >
       {children}
@@ -19,38 +25,13 @@ function StatLabel({ children }: { children: React.ReactNode }) {
 
 export function StatsRow({
   activeCredentialsCount,
-  applicationCounts,
   verificationPercent,
 }: {
   activeCredentialsCount: number;
-  applicationCounts: { total: number; pending: number; approved: number; rejected: number };
   verificationPercent: number;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-      <StatCard>
-        <StatLabel>Total Credentials</StatLabel>
-        <p className="mt-2 text-[36px] font-bold text-heading">
-          {activeCredentialsCount === null || activeCredentialsCount === undefined
-            ? "0"
-            : activeCredentialsCount}
-        </p>
-        <p className="mt-1 text-[13px] text-[#94A3B8]">Active credentials</p>
-      </StatCard>
-
-      <StatCard>
-        <StatLabel>Applications</StatLabel>
-        <p className="mt-2 text-[36px] font-bold text-heading">
-          {applicationCounts.total === null || applicationCounts.total === undefined
-            ? "0"
-            : applicationCounts.total}
-        </p>
-        <p className="mt-1 text-xs text-[#94A3B8]">
-          {applicationCounts.pending} pending · {applicationCounts.approved} approved ·{" "}
-          {applicationCounts.rejected} rejected
-        </p>
-      </StatCard>
-
+    <div className="grid grid-cols-1 gap-4">
       <StatCard>
         <StatLabel>Verification Progress</StatLabel>
         <p className="mt-2 text-[36px] font-bold text-heading">{verificationPercent}%</p>
@@ -64,7 +45,6 @@ export function StatsRow({
           />
         </div>
       </StatCard>
-
     </div>
   );
 }

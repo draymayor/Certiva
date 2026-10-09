@@ -39,7 +39,7 @@ export function CredentialSearch({
           onChange={(e) => handleChange(e.target.value)}
           onBlur={onTouched}
           placeholder="e.g. IRN-X7K4-M9P2-Q8L1"
-          className={`h-[76px] flex-1 rounded-2xl border-2 bg-white px-6 text-lg text-heading outline-none transition-all duration-200 placeholder:text-[#CBD5E1] sm:h-[68px] sm:rounded-l-2xl sm:rounded-r-none sm:px-7 sm:text-lg ${
+          className={`h-[76px] w-full rounded-2xl border-2 bg-white px-6 text-lg text-heading outline-none transition-all duration-200 placeholder:text-[#CBD5E1] sm:h-[68px] sm:flex-1 sm:rounded-l-2xl sm:rounded-r-none sm:px-7 sm:text-lg ${
             showError
               ? "border-status-rejected focus:shadow-[0_0_0_4px_rgba(239,68,68,0.10)]"
               : "border-border focus:border-primary focus:shadow-[0_0_0_4px_rgba(59,91,219,0.10),0_4px_16px_rgba(59,91,219,0.06)]"
