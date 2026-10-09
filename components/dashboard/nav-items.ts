@@ -16,6 +16,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: "Billing", href: "/dashboard/billing" },
       { label: "Settings", href: "/dashboard/settings" },
+      { label: "Help and Support", href: "/contact" },
     ],
   },
 ];

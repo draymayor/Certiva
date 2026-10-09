@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Verify", href: "/verify" },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const CREDENTIALS = [

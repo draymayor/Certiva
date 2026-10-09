@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import { createClient } from "@/lib/supabase/client";
+import { requestPasswordReset } from "@/lib/actions/auth";
 import { Logo } from "@/components/shared/Logo";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -17,14 +17,6 @@ function fieldClasses(hasError: boolean) {
       ? "border-status-rejected focus:shadow-[0_0_0_3px_rgba(239,68,68,0.08)]"
       : "border-border focus:border-primary focus:shadow-[0_0_0_3px_rgba(59,91,219,0.10)]"
   }`;
-}
-
-async function requestReset(email: string) {
-  const supabase = createClient();
-  // Always show success state regardless of whether email exists — prevents user enumeration
-  await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/auth/reset-password`,
-  });
 }
 
 export function ForgotPasswordForm() {
@@ -45,19 +37,34 @@ export function ForgotPasswordForm() {
 
     setLoading(true);
     try {
-      await requestReset(email.trim());
+      // The action answers the same way whether or not the account exists, so this
+      // only fails on rate limits or a real send failure.
+      const result = await requestPasswordReset(email.trim());
+      if (result.ok) {
+        setSubmitted(true);
+      } else {
+        setError(result.error);
+      }
     } catch {
-      // Network/client error only — still show success to avoid enumeration.
+      setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
-      setSubmitted(true);
     }
   };
 
   const handleResend = async () => {
-    await requestReset(email.trim());
-    setResendState("sent");
-    setTimeout(() => setResendState("idle"), 3000);
+    setError(null);
+    try {
+      const result = await requestPasswordReset(email.trim());
+      if (result.ok) {
+        setResendState("sent");
+        setTimeout(() => setResendState("idle"), 3000);
+      } else {
+        setError(result.error);
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -73,13 +80,19 @@ export function ForgotPasswordForm() {
           </div>
           <h1 className="text-center text-2xl font-bold text-heading">Check your email</h1>
           <p className="mt-3 text-center text-[15px] leading-[1.7] text-[#64748B]">
-            We sent a password reset link to
+            If an account exists for
             <br />
             <span className="font-semibold text-heading">{email.trim()}</span>
+            <br />
+            we sent a reset link.
           </p>
           <p className="mt-3 text-center text-sm text-[#64748B]">
             The link expires in 1 hour. If you do not see the email, check your spam folder.
           </p>
+
+          {error && (
+            <p className="mt-4 text-center text-[13px] text-status-rejected">{error}</p>
+          )}
 
           <p className="mt-6 text-center text-sm text-[#64748B]">
             Didn&apos;t receive it?{" "}

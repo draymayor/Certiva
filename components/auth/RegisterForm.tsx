@@ -5,8 +5,10 @@ import Link from "next/link";
 
 import { createClient } from "@/lib/supabase/client";
 import { COUNTRIES } from "@/lib/countries";
-import { completeRegistration } from "@/app/(auth)/auth/register/actions";
+import { startSignup } from "@/lib/actions/auth";
 import { Logo } from "@/components/shared/Logo";
+import { OtpVerifyCard } from "@/components/auth/OtpVerifyCard";
+import { AuthHelpLine } from "@/components/auth/AuthHelpLine";
 
 type FormValues = {
   email: string;
@@ -67,6 +69,7 @@ export function RegisterForm() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState<React.ReactNode>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [pendingEmail, setPendingEmail] = useState<string | null>(null);
 
   const fieldRefs = useRef<Record<string, HTMLElement | null>>({});
 
@@ -100,17 +103,25 @@ export function RegisterForm() {
     }
 
     setLoading(true);
-    const supabase = createClient();
 
-    const { data, error } = await supabase.auth.signUp({
-      email: values.email.trim(),
-      password: values.password,
-      options: { data: { full_name: values.fullName.trim() } },
-    });
-
-    if (error) {
+    let result: Awaited<ReturnType<typeof startSignup>>;
+    try {
+      result = await startSignup({
+        fullName: values.fullName.trim(),
+        email: values.email.trim(),
+        password: values.password,
+        country: values.country,
+      });
+    } catch {
       setLoading(false);
-      if (/already registered|already in use|already exists/i.test(error.message)) {
+      setFormError("Something went wrong. Please try again.");
+      return;
+    }
+
+    setLoading(false);
+
+    if (!result.ok) {
+      if (result.code === "email_in_use") {
         setFormError(
           <>
             Email already in use.{" "}
@@ -120,25 +131,12 @@ export function RegisterForm() {
           </>
         );
       } else {
-        setFormError("Something went wrong. Please try again.");
+        setFormError(result.error);
       }
       return;
     }
 
-    if (data.user) {
-      await completeRegistration({
-        userId: data.user.id,
-        email: values.email.trim(),
-        fullName: values.fullName.trim(),
-        country: values.country,
-      });
-    }
-
-    // Hard navigation (not router.push) so the browser sends a fresh
-    // request with the new auth cookie already attached — avoids a
-    // middleware redirect-to-login flicker from a stale client-side
-    // router cache right after sign-up.
-    window.location.href = "/dashboard";
+    setPendingEmail(values.email.trim().toLowerCase());
   };
 
   const handleGoogleSignIn = async () => {
@@ -156,6 +154,10 @@ export function RegisterForm() {
       setToast(`Google sign-in failed: ${error.message}`);
     }
   };
+
+  if (pendingEmail) {
+    return <OtpVerifyCard email={pendingEmail} onBack={() => setPendingEmail(null)} />;
+  }
 
   return (
     <div className="w-full max-w-[460px]">
@@ -345,6 +347,8 @@ export function RegisterForm() {
             Sign in
           </Link>
         </p>
+
+        <AuthHelpLine className="mt-3" />
       </form>
 
       {toast && (

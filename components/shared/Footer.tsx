@@ -4,13 +4,14 @@ import Link from "next/link";
 const COMPANY_LINKS = [
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
   { label: "Verify a Credential", href: "/verify" },
 ];
 
 const LEGAL_LINKS = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
+  { label: "Refund Policy", href: "/refund-policy" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const linkClass =

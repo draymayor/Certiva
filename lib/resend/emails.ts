@@ -1,5 +1,9 @@
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://certiva.space";
 
+// Email clients load images from the public internet, so the logo must never use
+// a localhost APP_URL. Links can follow APP_URL; the image cannot.
+const LOGO_BASE_URL = "https://certiva.space";
+
 const FROM = "Certiva <support@certiva.space>";
 const REPLY_TO = "support@certiva.space";
 
@@ -27,26 +31,61 @@ function formatCurrentDate(): string {
   });
 }
 
-async function sendEmail(to: string, subject: string, html: string, replyTo?: string) {
-  if (!process.env.RESEND_API_KEY) return;
+export type SendEmailResult = { ok: true; id: string | null } | { ok: false; error: unknown };
 
-  await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: FROM,
-      to,
-      reply_to: replyTo ?? REPLY_TO,
-      subject,
-      html,
-    }),
-  });
+// Never throws and never logs the body, so codes and reset links stay out of logs.
+// Callers that must tell the user about a failure check `ok`; everyone else may ignore it.
+async function sendEmail(
+  to: string,
+  subject: string,
+  html: string,
+  replyTo?: string
+): Promise<SendEmailResult> {
+  if (!process.env.RESEND_API_KEY) {
+    console.error("[email] RESEND_API_KEY missing, skipped:", subject, to);
+    return { ok: false, error: "RESEND_API_KEY missing" };
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: FROM,
+        to,
+        reply_to: replyTo ?? REPLY_TO,
+        subject,
+        html,
+      }),
+    });
+
+    const result = (await res.json().catch(() => null)) as {
+      id?: string;
+      message?: string;
+      name?: string;
+    } | null;
+
+    if (!res.ok) {
+      const error = result ?? { message: `HTTP ${res.status}` };
+      console.error("[email] send failed:", subject, to, error);
+      return { ok: false, error };
+    }
+
+    return { ok: true, id: result?.id ?? null };
+  } catch (error) {
+    console.error("[email] send failed:", subject, to, error);
+    return { ok: false, error };
+  }
 }
 
-function baseTemplate(headerBg: string, content: string): string {
+function baseTemplate(headerBg: string, content: string, light = false): string {
+  const wordmarkColor = light ? "#3B5BDB" : "#ffffff";
+  const taglineColor = light ? "#94A3B8" : "rgba(255,255,255,0.7)";
+  const logoFile = light ? "Certiva-logo-dark.png" : "Certiva-logo-Reversed-version.png";
+  const headerBorder = light ? "border-bottom:1px solid #F1F5F9;" : "";
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -58,15 +97,15 @@ function baseTemplate(headerBg: string, content: string): string {
     <tr><td align="center">
       <table width="100%" style="max-width:560px;background:#ffffff;border-radius:16px;border:1px solid #E2E8F0;overflow:hidden;">
         <tr>
-          <td style="background:${headerBg};padding:24px 32px;">
+          <td style="background:${headerBg};padding:24px 32px;${headerBorder}">
             <table cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="padding-right:10px;vertical-align:middle;">
-                  <img src="${APP_URL}/Certiva-logo-Reversed-version.png" alt="Certiva" width="28" height="28" style="display:block;" />
+                  <img src="${LOGO_BASE_URL}/${logoFile}" alt="Certiva" width="28" height="28" style="display:block;" />
                 </td>
                 <td style="vertical-align:middle;">
-                  <p style="margin:0;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:0.05em;">CERTIVA</p>
-                  <p style="margin:2px 0 0;color:rgba(255,255,255,0.7);font-size:12px;">Verify Once. Prove Anywhere.</p>
+                  <p style="margin:0;color:${wordmarkColor};font-size:18px;font-weight:700;letter-spacing:0.05em;">CERTIVA</p>
+                  <p style="margin:2px 0 0;color:${taglineColor};font-size:12px;">Verify Once. Prove Anywhere.</p>
                 </td>
               </tr>
             </table>
@@ -145,7 +184,7 @@ export async function sendWelcomeEmail(email: string, fullName: string) {
 
 ${ctaButton("Get Started →", `${APP_URL}/dashboard`)}`;
 
-  await sendEmail(email, `Welcome to Certiva, ${first}`, baseTemplate("#3B5BDB", content));
+  return sendEmail(email, `Welcome to Certiva, ${first}`, baseTemplate("#3B5BDB", content));
 }
 
 // ─── EMAIL 2 — APPLICATION SUBMITTED ────────────────────────────────────────
@@ -217,7 +256,7 @@ export async function sendApplicationSubmittedEmail(
 
 ${ctaButton("View Application Status →", `${APP_URL}/apply/${type.toLowerCase()}/status/${applicationId}`)}`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Your ${typeName} application has been submitted`,
     baseTemplate("#3B5BDB", content)
@@ -268,7 +307,7 @@ export async function sendPaymentClaimedEmail(
 
 ${ctaButton("Review Application →", `${APP_URL}/admin/applications/${applicationId}`)}`;
 
-  await sendEmail(to, `Payment reported for a ${typeName} application`, baseTemplate("#3B5BDB", content));
+  return sendEmail(to, `Payment reported for a ${typeName} application`, baseTemplate("#3B5BDB", content));
 }
 
 // ─── EMAIL 3 — MORE INFO REQUIRED ───────────────────────────────────────────
@@ -296,7 +335,7 @@ export async function sendMoreInfoEmail(
 
 ${ctaButton("Resubmit Documents →", `${APP_URL}/apply/${type.toLowerCase()}/status/${applicationId}`, "#F59E0B", "#1E293B")}`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Action Required: Additional information needed for your ${typeName} application`,
     baseTemplate("#F59E0B", content)
@@ -349,7 +388,7 @@ ${ctaButton("View My Certificate →", `${APP_URL}/dashboard/credentials`, "#10B
   <a href="https://certiva.space/verify?credential=${firstCredential?.credentialNumber ?? ""}" style="font-size:14px;color:#10B981;text-decoration:none;">Verify publicly →</a>
 </p>`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Your Certiva credential${credentials.length > 1 ? "s have" : " has"} been issued 🎉`,
     baseTemplate("#10B981", content)
@@ -390,7 +429,7 @@ export async function sendRejectedEmail(
   <a href="${APP_URL}/dashboard" style="font-size:14px;color:#64748B;text-decoration:underline;">Back to Dashboard →</a>
 </p>`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Update on your ${typeName} application`,
     baseTemplate("#64748B", content)
@@ -438,7 +477,7 @@ export async function sendSuspendedEmail(
 
 ${ctaButton("Contact Support →", "https://certiva.space/contact", "#F59E0B", "#1E293B")}`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Your Certiva ${typeName} credential has been suspended`,
     baseTemplate("#F59E0B", content)
@@ -474,7 +513,7 @@ export async function sendReinstatedEmail(
 
 ${ctaButton("View My Credential →", `${APP_URL}/dashboard/credentials`, "#10B981")}`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Your Certiva ${typeName} credential has been reinstated`,
     baseTemplate("#10B981", content)
@@ -522,27 +561,47 @@ export async function sendRevokedEmail(
 
 ${ctaButton("Contact Support →", "https://certiva.space/contact", "#EF4444")}`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Your Certiva ${typeName} credential has been permanently revoked`,
     baseTemplate("#EF4444", content)
   );
 }
 
-// ─── EMAIL 9 — PASSWORD RESET (Supabase template helper) ────────────────────
+// ─── AUTH EMAIL — VERIFICATION CODE ─────────────────────────────────────────
 
-// Copy the output of this function into:
-// Supabase Dashboard → Authentication → Email Templates → Reset Password
-export function getPasswordResetEmailHTML(resetLink: string): string {
+export async function sendVerificationCodeEmail(to: string, code: string) {
   const content = `
-<h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-0.01em;">Reset Your Password</h1>
-<p style="margin:0 0 24px;font-size:15px;color:#64748B;line-height:1.7;">Someone requested a password reset for your Certiva account. If this was you, click the button below.</p>
+<h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-0.01em;">Verify your email</h1>
+<p style="margin:0 0 24px;font-size:15px;color:#64748B;line-height:1.7;">Enter this code on Certiva to finish creating your account.</p>
 
-${ctaButton("Reset Password →", resetLink)}
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF2FF;border-radius:12px;margin-bottom:20px;">
+  <tr>
+    <td align="center" style="padding:24px 16px;">
+      <p style="margin:0;font-size:36px;font-weight:700;color:#3B5BDB;font-family:'SF Mono',Menlo,Consolas,monospace;letter-spacing:0.4em;padding-left:0.4em;">${code}</p>
+    </td>
+  </tr>
+</table>
 
-<p style="margin:16px 0 0;font-size:14px;color:#94A3B8;line-height:1.6;">This link expires in 1 hour. If you did not request a password reset, you can safely ignore this email.</p>`;
+<p style="margin:0 0 8px;font-size:14px;color:#475569;line-height:1.6;">This code expires in 10 minutes.</p>
+<p style="margin:0;font-size:13px;color:#94A3B8;line-height:1.6;">If you did not sign up for Certiva, ignore this email.</p>`;
 
-  return baseTemplate("#3B5BDB", content);
+  return sendEmail(to, "Your Certiva verification code", baseTemplate("#ffffff", content, true));
+}
+
+// ─── AUTH EMAIL — PASSWORD RESET ────────────────────────────────────────────
+
+export async function sendPasswordResetEmail(to: string, resetUrl: string) {
+  const content = `
+<h1 style="margin:0 0 8px;font-size:24px;font-weight:700;color:#1E293B;letter-spacing:-0.01em;">Reset your password</h1>
+<p style="margin:0 0 24px;font-size:15px;color:#64748B;line-height:1.7;">We received a request to reset the password for your Certiva account. Use the button below to choose a new one.</p>
+
+${ctaButton("Reset Password", resetUrl)}
+
+<p style="margin:20px 0 8px;font-size:14px;color:#475569;line-height:1.6;">This link expires in 1 hour.</p>
+<p style="margin:0;font-size:13px;color:#94A3B8;line-height:1.6;">If you did not request a password reset, ignore this email. Your password will not change.</p>`;
+
+  return sendEmail(to, "Reset your Certiva password", baseTemplate("#ffffff", content, true));
 }
 
 // ─── EMAIL 10 — CONTACT FORM AUTO-REPLY ─────────────────────────────────────
@@ -589,7 +648,7 @@ export async function sendContactConfirmationEmail(
   <a href="https://certiva.space/blog" style="font-size:14px;color:#3B5BDB;text-decoration:none;font-weight:600;">Read our Blog →</a>
 </p>`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     "We received your message - Certiva Support",
     baseTemplate("#3B5BDB", content)
@@ -632,7 +691,7 @@ export async function sendResubmissionEmail(
 
 ${ctaButton("View Application Status →", `${APP_URL}/apply/${type.toLowerCase()}/status/${applicationId}`)}`;
 
-  await sendEmail(
+  return sendEmail(
     email,
     `Your ${typeName} application has been resubmitted`,
     baseTemplate("#3B5BDB", content)

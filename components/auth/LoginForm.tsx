@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/client";
+import { resendSignupCode } from "@/lib/actions/auth";
 import { Logo } from "@/components/shared/Logo";
+import { AuthHelpLine } from "@/components/auth/AuthHelpLine";
 
 type FormValues = {
   email: string;
@@ -100,7 +102,16 @@ export function LoginForm() {
       if (/invalid login credentials/i.test(error.message)) {
         setFormError("Invalid email or password.");
       } else if (/email not confirmed/i.test(error.message)) {
-        setFormError("Please check your email to confirm your account before logging in.");
+        const email = values.email.trim();
+        setLoading(true);
+        try {
+          // A rate limit or send failure still lands on the verify page, where the
+          // person can use the resend button once the cooldown allows it.
+          await resendSignupCode(email);
+        } catch (resendError) {
+          console.error("[auth] resend on login failed:", resendError);
+        }
+        window.location.href = `/auth/verify-email?email=${encodeURIComponent(email)}`;
       } else {
         setFormError("Something went wrong. Please try again.");
       }
@@ -273,6 +284,8 @@ export function LoginForm() {
             Create account
           </Link>
         </p>
+
+        <AuthHelpLine className="mt-3" />
       </form>
     </div>
   );
