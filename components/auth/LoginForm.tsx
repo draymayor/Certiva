@@ -35,7 +35,7 @@ function validate(values: FormValues): Record<string, string> {
 }
 
 const inputBase =
-  "h-[52px] w-full rounded-[10px] border-[1.5px] bg-white px-4 text-[15px] text-heading outline-none transition-all duration-150 placeholder:text-[#CBD5E1]";
+  "h-12 w-full rounded-[10px] border-[1.5px] bg-white px-4 text-[15px] text-heading outline-none transition-all duration-150 placeholder:text-[#CBD5E1]";
 
 function fieldClasses(hasError: boolean) {
   return `${inputBase} ${
@@ -143,16 +143,16 @@ export function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-[460px] rounded-2xl border border-border bg-white p-8 shadow-strong sm:p-10">
-      <Link href="/" className="mb-8 inline-block w-fit">
+    <div className="w-full max-w-[460px]">
+      <Link href="/" className="mb-5 inline-block w-fit">
         <Logo />
       </Link>
 
       <h1 className="text-[22px] font-bold text-heading">Welcome back</h1>
       <p className="mt-1.5 text-[15px] text-[#64748B]">Sign in to your Certiva account</p>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6">
-        <div className="flex flex-col gap-5">
+      <form onSubmit={handleSubmit} noValidate className="mt-4">
+        <div className="flex flex-col gap-4">
           <div ref={(el) => { fieldRefs.current.email = el; }}>
             <label className="mb-1.5 block text-[13px] font-medium text-body">
               Email address
@@ -202,7 +202,7 @@ export function LoginForm() {
           </div>
         </div>
 
-        <div className="mt-5 flex items-start gap-2.5">
+        <div className="mt-4 flex items-start gap-2.5">
           <button
             type="button"
             role="checkbox"
@@ -224,7 +224,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className={`mt-5 h-[52px] w-full rounded-[10px] text-[15px] font-semibold text-white transition-all duration-200 ${
+          className={`mt-4 h-12 w-full rounded-[10px] text-[15px] font-semibold text-white transition-all duration-200 ${
             loading
               ? "cursor-not-allowed bg-[#6B84E8] opacity-80"
               : "bg-primary shadow-[0_4px_12px_rgba(59,91,219,0.25)] hover:bg-primary-dark hover:shadow-[0_6px_16px_rgba(59,91,219,0.35)]"
@@ -235,7 +235,7 @@ export function LoginForm() {
 
         {formError && <p className="mt-3 text-[13px] text-status-rejected">{formError}</p>}
 
-        <div className="mt-5 flex items-center gap-3">
+        <div className="mt-4 flex items-center gap-3">
           <span className="h-px flex-1 bg-border" />
           <span className="text-[13px] text-[#94A3B8]">OR</span>
           <span className="h-px flex-1 bg-border" />
@@ -244,7 +244,7 @@ export function LoginForm() {
         <button
           type="button"
           onClick={handleGoogleSignIn}
-          className="mt-5 flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[10px] border-[1.5px] border-border bg-white text-[15px] font-medium text-heading transition-all duration-150 hover:border-[#CBD5E1] hover:bg-section-alt"
+          className="mt-4 flex h-12 w-full items-center justify-center gap-2.5 rounded-[10px] border-[1.5px] border-border bg-white text-[15px] font-medium text-heading transition-all duration-150 hover:border-[#CBD5E1] hover:bg-section-alt"
         >
           <svg viewBox="0 0 24 24" width="20" height="20">
             <path
@@ -267,7 +267,7 @@ export function LoginForm() {
           Sign in with Google
         </button>
 
-        <p className="mt-6 text-center text-sm text-[#64748B]">
+        <p className="mt-4 text-center text-sm text-[#64748B]">
           Don&apos;t have an account?{" "}
           <Link href="/auth/register" className="font-medium text-primary">
             Create account

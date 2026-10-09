@@ -122,7 +122,7 @@ export function TMVReviewStep({
                 <Row label="Full Name" value={formData.full_name} />
                 <Row
                   label="Date of Birth"
-                  value={formData.date_of_birth ? formatShortDate(formData.date_of_birth) : "—"}
+                  value={formData.date_of_birth ? formatShortDate(formData.date_of_birth) : "-"}
                 />
                 <Row label="Country" value={formData.country} />
                 <Row label="Phone" value={formData.phone} />
@@ -188,7 +188,7 @@ export function TMVReviewStep({
                 <Row label="Registration Number" value={formData.registration_number} />
                 <Row label="Business Email" value={formData.business_email} />
                 <Row label="Business Phone" value={formData.business_phone} />
-                <Row label="Website" value={formData.business_website || "—"} />
+                <Row label="Website" value={formData.business_website || "-"} />
                 <Row label="Owner Name" value={formData.owner_full_name} />
               </div>
             </SectionCard>
@@ -217,7 +217,7 @@ export function TMVReviewStep({
 
         <SectionCard title="Merchant Information" onEdit={() => onEditStep(merchantInfoStepNumber)}>
           <div className="flex flex-col gap-2.5">
-            <Row label="Trading Name" value={formData.trading_name || "—"} />
+            <Row label="Trading Name" value={formData.trading_name || "-"} />
             <Row label="Products/Services" value={formData.product_type} />
             <Row
               label="Sales Channel"
@@ -250,7 +250,7 @@ export function TMVReviewStep({
 
         <SectionCard title="Application Fee" onEdit={() => onEditStep(merchantDocsStepNumber)}>
           <div className="flex flex-col gap-2.5">
-            <Row label="Credential" value="TMV — Trusted Merchant Verification" />
+            <Row label="Credential" value="TMV - Trusted Merchant Verification" />
             <Row label="Amount" value="$119.00" />
             <Row
               label="Payment"

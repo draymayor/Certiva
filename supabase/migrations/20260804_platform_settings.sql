@@ -1,4 +1,4 @@
--- Documents the platform_settings table as actually created in Supabase —
+-- Documents the platform_settings table as actually created in Supabase,
 -- this migration is historical/for-reference only, the table already
 -- exists. Safe to re-run (IF NOT EXISTS / ON CONFLICT DO NOTHING).
 --

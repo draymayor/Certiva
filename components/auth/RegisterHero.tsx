@@ -12,7 +12,7 @@ export function RegisterHero() {
       <AuroraBackground className="h-full w-full" showRadialGradient={false}>
         <div className="flex h-full w-full justify-center gap-6 px-6 py-10 [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
           <TestimonialsColumn testimonials={firstColumn} duration={15} />
-          <TestimonialsColumn testimonials={secondColumn} duration={19} className="hidden xl:block" />
+          <TestimonialsColumn testimonials={secondColumn} duration={19} />
         </div>
       </AuroraBackground>
     </div>

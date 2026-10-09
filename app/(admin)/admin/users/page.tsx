@@ -261,7 +261,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
                       <p className="truncate text-[14px] font-semibold text-[#1E293B]">
                         {row.fullName || "Unknown"}
                       </p>
-                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "—"}</p>
+                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "-"}</p>
                     </div>
                   </div>
 
@@ -340,8 +340,8 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
                       <p className="truncate text-[14px] font-semibold text-[#1E293B]">
                         {row.fullName || "Unknown"}
                       </p>
-                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "—"}</p>
-                      <p className="hidden truncate text-[12px] text-[#94A3B8] lg:block">{row.country || "—"}</p>
+                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "-"}</p>
+                      <p className="hidden truncate text-[12px] text-[#94A3B8] lg:block">{row.country || "-"}</p>
                     </div>
                   </div>
 

@@ -1,5 +1,3 @@
-import { formatMonthYear } from "@/lib/dashboard";
-
 function StatCard({ children }: { children: React.ReactNode }) {
   return (
     <div
@@ -23,20 +21,18 @@ export function StatsRow({
   activeCredentialsCount,
   applicationCounts,
   verificationPercent,
-  createdAt,
 }: {
   activeCredentialsCount: number;
   applicationCounts: { total: number; pending: number; approved: number; rejected: number };
   verificationPercent: number;
-  createdAt: string | null;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
       <StatCard>
         <StatLabel>Total Credentials</StatLabel>
         <p className="mt-2 text-[36px] font-bold text-heading">
           {activeCredentialsCount === null || activeCredentialsCount === undefined
-            ? "—"
+            ? "0"
             : activeCredentialsCount}
         </p>
         <p className="mt-1 text-[13px] text-[#94A3B8]">Active credentials</p>
@@ -46,7 +42,7 @@ export function StatsRow({
         <StatLabel>Applications</StatLabel>
         <p className="mt-2 text-[36px] font-bold text-heading">
           {applicationCounts.total === null || applicationCounts.total === undefined
-            ? "—"
+            ? "0"
             : applicationCounts.total}
         </p>
         <p className="mt-1 text-xs text-[#94A3B8]">
@@ -69,13 +65,6 @@ export function StatsRow({
         </div>
       </StatCard>
 
-      <StatCard>
-        <StatLabel>Member Since</StatLabel>
-        <p className="mt-2 text-2xl font-bold text-heading">
-          {createdAt ? formatMonthYear(createdAt) : "—"}
-        </p>
-        <p className="mt-1 text-[13px] text-[#94A3B8]">Certiva account</p>
-      </StatCard>
     </div>
   );
 }

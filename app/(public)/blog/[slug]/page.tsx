@@ -101,7 +101,7 @@ export default function BlogArticlePage({ params }: { params: { slug: string } }
                       className="flex items-center justify-between rounded-input border border-border px-4 py-3 text-sm font-semibold text-heading transition-colors hover:bg-gray-50"
                     >
                       <span>
-                        {c.code} — {c.price}
+                        {c.code} - {c.price}
                       </span>
                       <span className="text-primary">→</span>
                     </Link>

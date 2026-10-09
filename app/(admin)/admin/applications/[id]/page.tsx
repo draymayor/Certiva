@@ -229,13 +229,13 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
               <h2 className="text-[15px] font-bold text-[#1E293B]">Applicant Information</h2>
             </div>
             <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
-              <InfoItem label="Full Name" value={profile?.full_name || "—"} />
-              <InfoItem label="Email" value={email || "—"} mono />
+              <InfoItem label="Full Name" value={profile?.full_name || "-"} />
+              <InfoItem label="Email" value={email || "-"} mono />
               <InfoItem label="Phone" value={profile?.phone || "Not provided"} />
-              <InfoItem label="Country" value={profile?.country || "—"} />
+              <InfoItem label="Country" value={profile?.country || "-"} />
               <InfoItem
                 label="Member Since"
-                value={profile?.created_at ? formatMonthYear(profile.created_at) : "—"}
+                value={profile?.created_at ? formatMonthYear(profile.created_at) : "-"}
               />
               <InfoItem label="Total Applications" value={String(totalApplications)} />
             </div>
@@ -340,7 +340,7 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
                       "Date of birth appears consistent",
                     ].map((item) => (
                       <div key={item} className="flex items-start gap-2">
-                        <span className="font-bold text-[#3B5BDB]">—</span>
+                        <span className="font-bold text-[#3B5BDB]">-</span>
                         <span className="text-[13px] text-[#475569]">{item}</span>
                       </div>
                     ))}
@@ -362,7 +362,7 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
                 <InfoItem label="Registration Number" value={brnData.registration_number} mono />
                 <InfoItem label="Business Email" value={brnData.business_email} mono />
                 <InfoItem label="Business Phone" value={brnData.business_phone} />
-                <InfoItem label="Website" value={brnData.business_website || "—"} />
+                <InfoItem label="Website" value={brnData.business_website || "-"} />
                 <InfoItem label="Owner Name" value={brnData.owner_full_name} />
               </div>
             </div>
@@ -408,7 +408,7 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
                 <h2 className="text-[15px] font-bold text-[#1E293B]">Merchant Information</h2>
               </div>
               <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
-                <InfoItem label="Trading Name" value={tmvData.trading_name || "—"} />
+                <InfoItem label="Trading Name" value={tmvData.trading_name || "-"} />
                 <InfoItem label="Products/Services" value={tmvData.product_type} />
                 <InfoItem label="Sales Channel" value={tmvData.sales_channel} />
                 <div className="sm:col-span-2">
@@ -562,7 +562,7 @@ export default async function ApplicationDetailPage({ params }: { params: { id: 
                         </span>
                       )}
                       <span className="ml-auto shrink-0 text-[12px] text-[#94A3B8]">
-                        {other.submitted_at ? formatShortDate(other.submitted_at) : "—"}
+                        {other.submitted_at ? formatShortDate(other.submitted_at) : "-"}
                       </span>
                     </Link>
                   );

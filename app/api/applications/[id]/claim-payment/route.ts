@@ -43,7 +43,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     application_id: application.id,
     user_id: auth.user.id,
     action: "payment_claimed",
-    notes: `Applicant reported PayPal payment sent (ref: ${application.payment_reference ?? "—"})`,
+    notes: `Applicant reported PayPal payment sent (ref: ${application.payment_reference ?? "-"})`,
   });
 
   if (logError) {
@@ -65,7 +65,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
           profile?.full_name ?? "An applicant",
           application.type,
           application.id,
-          application.payment_reference ?? "—",
+          application.payment_reference ?? "-",
           application.payment_amount ?? 0
         )
       )

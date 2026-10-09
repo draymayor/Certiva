@@ -52,7 +52,7 @@ export default async function CredentialDetailPage({ params }: { params: { id: s
       <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-heading">
-            {credential.type.toUpperCase()} —{" "}
+            {credential.type.toUpperCase()} -{" "}
             <span className="font-mono">{credential.credential_number}</span>
           </h1>
           <span

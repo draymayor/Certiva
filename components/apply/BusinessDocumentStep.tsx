@@ -100,7 +100,7 @@ function UploadZone({
           <p className="mt-3 text-[15px] font-medium text-body">
             Click to upload or drag and drop
           </p>
-          <p className="mt-1 text-[13px] text-[#94A3B8]">JPG, PNG or PDF — maximum 10MB</p>
+          <p className="mt-1 text-[13px] text-[#94A3B8]">JPG, PNG or PDF, maximum 10MB</p>
           <input
             type="file"
             accept=".jpg,.jpeg,.png,.pdf"
@@ -306,7 +306,7 @@ export function BusinessDocumentStep({
                 "Equivalent official registration document",
               ].map((tip) => (
                 <div key={tip} className="flex gap-2 text-[13px] text-[#64748B]">
-                  <span className="font-bold text-primary">—</span>
+                  <span className="font-bold text-primary">-</span>
                   <span>{tip}</span>
                 </div>
               ))}
@@ -322,7 +322,7 @@ export function BusinessDocumentStep({
                 "Equivalent authorization document",
               ].map((tip) => (
                 <div key={tip} className="flex gap-2 text-[13px] text-[#64748B]">
-                  <span className="font-bold text-primary">—</span>
+                  <span className="font-bold text-primary">-</span>
                   <span>{tip}</span>
                 </div>
               ))}

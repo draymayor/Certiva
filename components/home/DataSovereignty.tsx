@@ -18,7 +18,7 @@ export function DataSovereignty() {
           </p>
           <p className="mt-4 text-[17px] leading-[1.7] text-[#94A3B8]">
             Certiva works differently. Verify once. After that, share only
-            your credential number — never your documents, never your
+            your credential number, never your documents, never your
             personal data. Platforms get the proof they need. You keep
             everything else.
           </p>

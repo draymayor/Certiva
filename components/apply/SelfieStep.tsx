@@ -138,7 +138,7 @@ export function SelfieStep({
           <div className="mx-auto flex max-w-[320px] flex-col gap-2">
             {TIPS.map((tip) => (
               <div key={tip} className="flex gap-2 text-sm leading-[1.6] text-[#64748B]">
-                <span className="font-bold text-primary">—</span>
+                <span className="font-bold text-primary">-</span>
                 <span>{tip}</span>
               </div>
             ))}

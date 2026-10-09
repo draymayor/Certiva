@@ -307,7 +307,7 @@ No third-party KYC SDK is used in Version 1.
 
 ## Email System (Resend)
 
-All emails are sent via Resend from `noreply@certiva.co` (or configured domain).
+All emails are sent via Resend from `noreply@certiva.space` (or configured domain).
 
 ### Email Templates
 
@@ -391,7 +391,7 @@ STRIPE_WEBHOOK_SECRET=
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 
 # App
-NEXT_PUBLIC_APP_URL=https://certiva.co
+NEXT_PUBLIC_APP_URL=https://certiva.space
 ```
 
 ---

@@ -177,9 +177,9 @@ export default async function CredentialDetailPage({ params }: { params: { id: s
             </div>
             <div className="p-6">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <InfoItem label="Full Name" value={profile?.full_name || "—"} />
-                <InfoItem label="Email" value={email || "—"} mono />
-                <InfoItem label="Country" value={profile?.country || "—"} />
+                <InfoItem label="Full Name" value={profile?.full_name || "-"} />
+                <InfoItem label="Email" value={email || "-"} mono />
+                <InfoItem label="Country" value={profile?.country || "-"} />
                 <InfoItem label="Holder ID" value={userId.slice(0, 8)} mono title={userId} />
               </div>
               <Link
@@ -225,7 +225,7 @@ export default async function CredentialDetailPage({ params }: { params: { id: s
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[13px] text-[#94A3B8]">Holder</span>
-                    <span className="text-[13px] font-semibold text-[#1E293B]">{profile?.full_name || "—"}</span>
+                    <span className="text-[13px] font-semibold text-[#1E293B]">{profile?.full_name || "-"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[13px] text-[#94A3B8]">Issued</span>

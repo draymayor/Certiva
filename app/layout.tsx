@@ -3,7 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Certiva — Verify Once. Prove Anywhere.",
+  title: "Certiva",
   description:
     "Certiva issues trusted verification credentials for individuals, businesses, and merchants. Build trust, unlock opportunities, and grow globally.",
   icons: {

@@ -96,7 +96,7 @@ export function BRNReviewStep({
                 <Row label="Full Name" value={formData.full_name} />
                 <Row
                   label="Date of Birth"
-                  value={formData.date_of_birth ? formatShortDate(formData.date_of_birth) : "—"}
+                  value={formData.date_of_birth ? formatShortDate(formData.date_of_birth) : "-"}
                 />
                 <Row label="Country" value={formData.country} />
                 <Row label="Phone" value={formData.phone} />
@@ -157,7 +157,7 @@ export function BRNReviewStep({
             <Row label="Registration Number" value={formData.registration_number} />
             <Row label="Business Email" value={formData.business_email} />
             <Row label="Business Phone" value={formData.business_phone} />
-            <Row label="Website" value={formData.business_website || "—"} />
+            <Row label="Website" value={formData.business_website || "-"} />
             <Row label="Owner Name" value={formData.owner_full_name} />
           </div>
         </SectionCard>
@@ -181,7 +181,7 @@ export function BRNReviewStep({
 
         <SectionCard title="Application Fee" onEdit={() => onEditStep(businessDocsStepNumber)}>
           <div className="flex flex-col gap-2.5">
-            <Row label="Credential" value="BRN — Business Reference Number" />
+            <Row label="Credential" value="BRN - Business Reference Number" />
             <Row label="Amount" value="$99.00" />
             <Row
               label="Payment"

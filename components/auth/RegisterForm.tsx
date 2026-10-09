@@ -158,7 +158,7 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="w-full max-w-[460px] rounded-2xl border border-border bg-white p-8 shadow-strong sm:p-10">
+    <div className="w-full max-w-[460px]">
       <Link href="/" className="mb-8 inline-block w-fit">
         <Logo />
       </Link>

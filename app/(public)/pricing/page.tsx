@@ -28,7 +28,7 @@ const FEATURE_ROWS = [
   {
     number: "04",
     title: "Public Registry Listing",
-    desc: "Anyone can verify your credential at certiva.co/verify using your credential number — without seeing your personal information.",
+    desc: "Anyone can verify your credential at certiva.space/verify using your credential number, without seeing your personal information.",
   },
   {
     number: "05",
@@ -81,7 +81,7 @@ const COMPARISON_ROWS: { feature: string; irn: boolean; brn: boolean; tmv: boole
 const FAQS = [
   {
     q: "Is this really a one-time payment?",
-    a: "Yes — completely. You pay once for your verification and your credential is issued permanently. There are no annual renewal fees, no subscription charges, and no hidden costs. The price you see is the only price you pay.",
+    a: "Yes, completely. You pay once for your verification and your credential is issued permanently. There are no annual renewal fees, no subscription charges, and no hidden costs. The price you see is the only price you pay.",
   },
   {
     q: "What is the no-refunds policy?",
@@ -305,7 +305,7 @@ export default function PricingPage() {
               More Than Just A Number
             </h2>
             <p className="mt-5 text-base leading-[1.8] text-body">
-              Every Certiva credential comes with everything you need to prove legitimacy — a
+              Every Certiva credential comes with everything you need to prove legitimacy, a
               unique reference number, a verifiable certificate, and a permanent listing in
               Certiva&apos;s public registry.
             </p>
@@ -465,21 +465,21 @@ export default function PricingPage() {
                       {row.irn ? (
                         <span className="text-base font-bold text-status-verified">✓</span>
                       ) : (
-                        <span className="text-lg text-gray-300">—</span>
+                        <span className="text-lg text-gray-300">-</span>
                       )}
                     </td>
                     <td className="bg-primary-light/40 px-6 py-4 text-center">
                       {row.brn ? (
                         <span className="text-base font-bold text-status-verified">✓</span>
                       ) : (
-                        <span className="text-lg text-gray-300">—</span>
+                        <span className="text-lg text-gray-300">-</span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-center">
                       {row.tmv ? (
                         <span className="text-base font-bold text-status-verified">✓</span>
                       ) : (
-                        <span className="text-lg text-gray-300">—</span>
+                        <span className="text-lg text-gray-300">-</span>
                       )}
                     </td>
                   </tr>

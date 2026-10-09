@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "What is a BRN?",
-    a: "A Business Reference Number verifies a registered business entity — its registration documents, ownership, and contact information — and bundles an IRN for the owner if they don't already hold one.",
+    a: "A Business Reference Number verifies a registered business entity, its registration documents, ownership, and contact information, and bundles an IRN for the owner if they don't already hold one.",
   },
   {
     q: "What is TMV?",
@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Can anyone search my personal information?",
-    a: "No. The public registry only accepts a credential number and returns type, status, and issue date — never your name, email, phone, or documents.",
+    a: "No. The public registry only accepts a credential number and returns type, status, and issue date, never your name, email, phone, or documents.",
   },
   {
     q: "What documents are accepted?",
@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "Does Certiva store my personal documents?",
-    a: "Certiva uses your submitted documents only for the verification process. Once verified, your credential number is what you share — not your documents. Our systems are built to minimize data exposure at every step.",
+    a: "Certiva uses your submitted documents only for the verification process. Once verified, your credential number is what you share, not your documents. Our systems are built to minimize data exposure at every step.",
   },
   {
     q: "How does Certiva verify my information?",
@@ -40,7 +40,7 @@ const FAQS = [
   },
   {
     q: "Can I use my Certiva credential instead of uploading documents to other platforms?",
-    a: "Yes — that is exactly what Certiva is built for. Share your IRN, BRN, or TMV credential number with any platform that accepts Certiva credentials. They get verified proof of legitimacy. You share nothing else.",
+    a: "Yes, that is exactly what Certiva is built for. Share your IRN, BRN, or TMV credential number with any platform that accepts Certiva credentials. They get verified proof of legitimacy. You share nothing else.",
   },
 ];
 

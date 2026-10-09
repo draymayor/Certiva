@@ -358,11 +358,11 @@ export default async function AdminApplicationsPage({
                       </p>
                       <p className="text-[12px] text-[#94A3B8]">
                         Submitted{" "}
-                        {row.submittedAt ? formatShortDate(row.submittedAt) : "—"}
+                        {row.submittedAt ? formatShortDate(row.submittedAt) : "-"}
                       </p>
                       <p className="mt-0.5 text-[12px] text-[#D97706]">
                         Awaiting resubmission since{" "}
-                        {row.moreInfoSince ? formatShortDate(row.moreInfoSince) : "—"}
+                        {row.moreInfoSince ? formatShortDate(row.moreInfoSince) : "-"}
                       </p>
                     </div>
                   </div>
@@ -501,9 +501,9 @@ export default async function AdminApplicationsPage({
                       <p className="truncate text-[14px] font-semibold text-[#1E293B]">
                         {row.fullName || "Unknown applicant"}
                       </p>
-                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "—"}</p>
+                      <p className="truncate text-[12px] text-[#94A3B8]">{row.email || "-"}</p>
                       <p className="hidden truncate text-[12px] text-[#94A3B8] lg:block">
-                        {row.country || "—"}
+                        {row.country || "-"}
                       </p>
                     </div>
                   </div>
@@ -538,7 +538,7 @@ export default async function AdminApplicationsPage({
                       </span>
                     )}
                     <span className="text-[12px] text-[#64748B]">
-                      {row.paymentAmount !== null ? formatUSD(Number(row.paymentAmount)) : "—"}
+                      {row.paymentAmount !== null ? formatUSD(Number(row.paymentAmount)) : "$0"}
                     </span>
                   </span>
 
@@ -561,7 +561,7 @@ export default async function AdminApplicationsPage({
                         {row.resubmissionCount} time{row.resubmissionCount === 1 ? "" : "s"}
                       </span>
                     ) : (
-                      <span className="text-[14px] text-[#CBD5E1]">—</span>
+                      <span className="text-[14px] text-[#CBD5E1]">-</span>
                     )}
                   </span>
 

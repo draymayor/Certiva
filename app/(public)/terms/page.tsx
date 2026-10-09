@@ -58,7 +58,7 @@ export default function TermsPage() {
               <PolicyList
                 items={[
                   "You must be at least 18 years of age",
-                  "You must be a human individual — automated accounts and bots are not permitted",
+                  "You must be a human individual, automated accounts and bots are not permitted",
                   "You must provide accurate, truthful, and complete information during registration and verification",
                   "You must not be prohibited from using Certiva under the laws of your country of residence or any other applicable jurisdiction",
                   "You must not have had a Certiva account previously terminated for violation of these terms",
@@ -122,9 +122,9 @@ export default function TermsPage() {
               </PolicyP>
               <PolicyList
                 items={[
-                  "IRN — Identity Reference Number: verifies individual identity",
-                  "BRN — Business Reference Number: verifies business legitimacy",
-                  "TMV — Trusted Merchant Verification: verifies merchant credibility",
+                  "IRN - Identity Reference Number: verifies individual identity",
+                  "BRN - Business Reference Number: verifies business legitimacy",
+                  "TMV - Trusted Merchant Verification: verifies merchant credibility",
                 ]}
               />
 
@@ -186,9 +186,9 @@ export default function TermsPage() {
               <PolicyP>Certiva charges a one-time fee for each verification application:</PolicyP>
               <PolicyList
                 items={[
-                  "IRN — Identity Reference Number: $49",
-                  "BRN — Business Reference Number: $99",
-                  "TMV — Trusted Merchant Verification: $119",
+                  "IRN - Identity Reference Number: $49",
+                  "BRN - Business Reference Number: $99",
+                  "TMV - Trusted Merchant Verification: $119",
                 ]}
               />
               <PolicyP>
@@ -361,7 +361,7 @@ export default function TermsPage() {
               <PolicyHighlight>
                 To the maximum extent permitted by applicable law, Certiva shall not be liable for
                 any indirect, incidental, special, consequential, or punitive damages arising from
-                your use of, or inability to use, the Certiva platform — including but not limited
+                your use of, or inability to use, the Certiva platform, including but not limited
                 to loss of data, loss of revenue, or reputational harm. Certiva&apos;s total
                 liability to you for any claim arising from these terms shall not exceed the
                 amount you paid to Certiva in the 12 months preceding the claim.

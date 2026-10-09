@@ -23,7 +23,7 @@ function DetailRow({ label, value }: { label: string; value: React.ReactNode }) 
 }
 
 export function CredentialDetailsPanel({ credential }: { credential: DetailsCredential }) {
-  const appUrl = "certiva.co";
+  const appUrl = "certiva.space";
   const publicLink = `${appUrl}/verify?credential=${encodeURIComponent(
     credential.credential_number
   )}`;
@@ -55,7 +55,7 @@ export function CredentialDetailsPanel({ credential }: { credential: DetailsCred
             label="Valid Until"
             value={credential.expires_at ? formatMonthYear(credential.expires_at) : "Permanent"}
           />
-          <DetailRow label="Country" value={credential.country ?? "—"} />
+          <DetailRow label="Country" value={credential.country ?? "-"} />
         </div>
       </div>
 
@@ -63,7 +63,7 @@ export function CredentialDetailsPanel({ credential }: { credential: DetailsCred
         <h3 className="mb-2 text-base font-bold text-heading">Share &amp; Verify</h3>
         <p className="mb-4 text-[13px] leading-[1.6] text-[#64748B]">
           Share your credential number with anyone who needs to verify your status. They can
-          check it instantly at certiva.co/verify.
+          check it instantly at certiva.space/verify.
         </p>
 
         <CopyCredentialNumber credentialNumber={credential.credential_number} />

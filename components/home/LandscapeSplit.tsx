@@ -25,7 +25,7 @@ export function LandscapeSplit() {
         </h2>
         <p className="mt-4 max-w-md text-base leading-7 text-body">
           Whether you&apos;re an individual in Lagos, a business in London,
-          or a merchant in Singapore — Certiva issues credentials that are
+          or a merchant in Singapore, Certiva issues credentials that are
           recognized and trusted worldwide.
         </p>
         <Link href="/auth/register" className="mt-6">

@@ -100,7 +100,7 @@ function ActivityEntry({ row }: { row: ActivityRow }) {
 
         <div className="mt-1 flex flex-wrap items-baseline gap-1">
           <span className="text-[12px] font-medium text-[#94A3B8]">Subject:</span>
-          <span className="text-[13px] font-medium text-[#1E293B]">{row.subjectName || "—"}</span>
+          <span className="text-[13px] font-medium text-[#1E293B]">{row.subjectName || "-"}</span>
           {row.subjectEmail && <span className="ml-2 text-[12px] text-[#94A3B8]">{row.subjectEmail}</span>}
         </div>
 

@@ -47,7 +47,7 @@ export function AboutSection() {
             Certiva was created because trust online is broken. Fake
             identities, unverified businesses, and fraudulent merchants cost
             individuals and platforms billions every year. We built Certiva
-            to fix that — one verified credential at a time.
+            to fix that, one verified credential at a time.
           </p>
           <p className="mt-4 text-[17px] leading-[1.7] text-body">
             Our verification process is AI-assisted, privacy-first, and

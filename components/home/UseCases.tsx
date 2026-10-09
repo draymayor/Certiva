@@ -4,8 +4,8 @@ const USE_CASES = [
   {
     title: "Individuals",
     body: "Build a verified digital identity that follows you across platforms, marketplaces, and opportunities.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    alt: "Smiling professional individual portrait",
+    image: "https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=600",
+    alt: "Smiling businesswoman working on her laptop",
   },
   {
     title: "Businesses",

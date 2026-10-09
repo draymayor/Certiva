@@ -70,7 +70,7 @@ export default async function IrnStatusPage({ params }: { params: { id: string }
       </Link>
 
       <h1 className="text-[28px] font-bold text-heading">Application Status</h1>
-      <p className="mt-1 text-[15px] text-[#64748B]">IRN — Identity Reference Number</p>
+      <p className="mt-1 text-[15px] text-[#64748B]">IRN - Identity Reference Number</p>
 
       <div className="mt-8">
         <AutoRefresh />

@@ -89,7 +89,7 @@ export default async function IrnPaymentGatePage() {
       </h1>
       <p className="mt-2 text-base leading-[1.6] text-[#64748B]">
         Your Identity Reference Number is your universal proof of identity online. Verify
-        once — use it everywhere.
+        once, use it everywhere.
       </p>
 
       <div className="mt-8 overflow-hidden rounded-[20px] border border-border bg-white">

@@ -76,7 +76,7 @@ export function ReviewStep({
             <Row label="Full Name" value={formData.full_name} />
             <Row
               label="Date of Birth"
-              value={formData.date_of_birth ? formatShortDate(formData.date_of_birth) : "—"}
+              value={formData.date_of_birth ? formatShortDate(formData.date_of_birth) : "-"}
             />
             <Row label="Country" value={formData.country} />
             <Row label="Phone" value={formData.phone} />
@@ -120,7 +120,7 @@ export function ReviewStep({
 
         <SectionCard title="Application Fee" onEdit={() => onEditStep(4)}>
           <div className="flex flex-col gap-2.5">
-            <Row label="Credential" value="IRN — Identity Reference Number" />
+            <Row label="Credential" value="IRN - Identity Reference Number" />
             <Row label="Amount" value="$49.00" />
             <Row
               label="Payment"
